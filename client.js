@@ -15,7 +15,7 @@
       const type = res.headers.get('content-type') || '';
       if (!res.ok) {
         const info = type.includes('json') ? await res.json().catch(() => ({})) : {};
-        throw new Error(info.message || (res.status === 401 ? 'Please sign in to continue.' : `The request failed (${res.status}). Try again.`));
+        throw new Error(info?.message || (res.status === 401 ? 'Please sign in to continue.' : `The request failed (${res.status}). Try again.`));
       }
       if (asBlob) return res;
       if (res.status === 204) return {};
@@ -31,12 +31,15 @@
   window.API = {
     session:      ()          => request('GET', '/session'),
     options:      ()          => request('GET', '/options'),
-    assessment:   ()          => request('GET', '/assessment'),
+    assessment:   level       => request('GET', level ? `/assessment?level=${encodeURIComponent(level)}` : '/assessment'),
     onboard:      data        => request('POST', '/onboarding', data),
     messages:     ()          => request('GET', '/messages'),
     send:         data        => request('POST', '/messages', data),
     topics:       ()          => request('GET', '/topics'),
-    addTopic:     notes       => request('POST', '/topics', { notes }),
+    check:        courseId    => request('GET', `/me/courses/${id(courseId)}/check`),
+    submitCheck:  (course, data) => request('POST', `/me/courses/${id(course)}/check`, data),
+    readMaterial: form        => request('POST', '/me/materials', form),
+    setBudget:    budget      => request('PATCH', '/me/preferences', { budget }),
     startTask:    topicId     => request('POST', `/topics/${id(topicId)}/task`),
     task:         taskId      => request('GET', `/tasks/${id(taskId)}`),
     saveWork:     (t, work)   => request('PUT', `/tasks/${id(t)}/work`, { work }),
@@ -52,6 +55,14 @@
     memory:       ()          => request('GET', '/memory'),
     pauseMemory:  paused      => request('PATCH', '/memory', { paused }),
     forget:       memoryId    => request('DELETE', `/memory/${id(memoryId)}`),
-    forgetAll:    ()          => request('DELETE', '/memory')
+    forgetAll:    ()          => request('DELETE', '/memory'),
+    setLevel:     level       => request('POST', '/me/level', { level }),
+    removePost:   (kind, item) => request('DELETE', `/community/${id(kind)}/${id(item)}`),
+    getMap:       ()          => request('GET', '/me/map'),
+    saveMap:      map         => request('PUT', '/me/map', map),
+    community:    kind        => request('GET', `/community/${id(kind)}`),
+    postCommunity:(kind, data) => request('POST', `/community/${id(kind)}`, data),
+    joinCommunity:(kind, item) => request('POST', `/community/${id(kind)}/${id(item)}/join`),
+    report:       (kind, item) => request('POST', `/community/${id(kind)}/${id(item)}/report`)
   };
 })();

@@ -1,0 +1,2082 @@
+{
+ "topics": [
+  {
+   "id": "cos101.parts",
+   "course": "cos101",
+   "label": "Hardware and software",
+   "keys": [
+    "hardware",
+    "software",
+    "peripheral",
+    "input device",
+    "output device",
+    "motherboard",
+    "components of a computer"
+   ],
+   "questions": [
+    [
+     "Which of these is software?",
+     "A web browser",
+     "A keyboard",
+     "A memory chip"
+    ],
+    [
+     "Which part carries out a program’s instructions?",
+     "The processor",
+     "The monitor",
+     "The power cable"
+    ]
+   ]
+  },
+  {
+   "id": "cos101.data",
+   "course": "cos101",
+   "label": "How computers represent data",
+   "keys": [
+    "binary",
+    "number system",
+    "bits",
+    "bytes",
+    "hexadecimal",
+    "ascii",
+    "data representation"
+   ],
+   "questions": [
+    [
+     "What is the binary number 101 in decimal?",
+     "5",
+     "3",
+     "101"
+    ],
+    [
+     "How many bits are in one byte?",
+     "8",
+     "4",
+     "16"
+    ]
+   ]
+  },
+  {
+   "id": "cos101.net",
+   "course": "cos101",
+   "label": "The internet and computing areas",
+   "keys": [
+    "internet",
+    "world wide web",
+    "history of computing",
+    "generations of computers",
+    "applications of computers",
+    "web browser"
+   ],
+   "questions": [
+    [
+     "How do the internet and the web differ?",
+     "The web is a service that runs on the internet",
+     "They are two names for one cable",
+     "The internet only exists inside the web"
+    ],
+    [
+     "What does a web browser do?",
+     "Requests pages and displays them",
+     "Stores every website",
+     "Supplies the electricity for a network"
+    ]
+   ]
+  },
+  {
+   "id": "cos102.algo",
+   "course": "cos102",
+   "label": "Algorithms and pseudocode",
+   "keys": [
+    "algorithm",
+    "pseudocode",
+    "problem solving",
+    "problem-solving",
+    "step by step"
+   ],
+   "questions": [
+    [
+     "What must a good algorithm eventually do?",
+     "Finish with a result",
+     "Run forever",
+     "Use as many steps as possible"
+    ],
+    [
+     "What is pseudocode?",
+     "A plain outline of the steps in a program",
+     "Code that has been encrypted",
+     "An error in a program"
+    ]
+   ]
+  },
+  {
+   "id": "cos102.flow",
+   "course": "cos102",
+   "label": "Flowcharts",
+   "keys": [
+    "flowchart",
+    "flow chart",
+    "flow diagram",
+    "decision box",
+    "flowcharting"
+   ],
+   "questions": [
+    [
+     "Which flowchart shape usually shows a decision?",
+     "Diamond",
+     "Rectangle",
+     "Oval"
+    ],
+    [
+     "What do the arrows in a flowchart show?",
+     "The order of the steps",
+     "The size of the data",
+     "The name of the author"
+    ]
+   ]
+  },
+  {
+   "id": "cos102.control",
+   "course": "cos102",
+   "label": "Decisions and repetition",
+   "keys": [
+    "loop",
+    "iteration",
+    "selection",
+    "repetition",
+    "control structure",
+    "if statement",
+    "conditional"
+   ],
+   "questions": [
+    [
+     "A total starts at 0 and a loop adds 2 three times. What is the total?",
+     "6",
+     "2",
+     "5"
+    ],
+    [
+     "Which structure chooses between two paths?",
+     "Selection, such as if and else",
+     "Sequence only",
+     "A comment"
+    ]
+   ]
+  },
+  {
+   "id": "mth101.sets",
+   "course": "mth101",
+   "label": "Sets",
+   "keys": [
+    "set theory",
+    "union",
+    "intersection",
+    "subset",
+    "venn",
+    "universal set"
+   ],
+   "questions": [
+    [
+     "A = {1, 2, 3} and B = {3, 4}. What is the intersection of A and B?",
+     "{3}",
+     "{1, 2, 3, 4}",
+     "{1, 2}"
+    ],
+    [
+     "What is the union of {1, 2} and {2, 3}?",
+     "{1, 2, 3}",
+     "{2}",
+     "{1, 3}"
+    ]
+   ]
+  },
+  {
+   "id": "mth101.algebra",
+   "course": "mth101",
+   "label": "Equations and functions",
+   "keys": [
+    "quadratic",
+    "equation",
+    "polynomial",
+    "inequality",
+    "indices",
+    "logarithm",
+    "functions"
+   ],
+   "questions": [
+    [
+     "What are the solutions of x² − 5x + 6 = 0?",
+     "x = 2 and x = 3",
+     "x = −2 and x = −3",
+     "x = 1 and x = 6"
+    ],
+    [
+     "If f(x) = 2x + 1, what is f(4)?",
+     "9",
+     "8",
+     "7"
+    ]
+   ]
+  },
+  {
+   "id": "mth101.trig",
+   "course": "mth101",
+   "label": "Trigonometry and sequences",
+   "keys": [
+    "trigonometry",
+    "sine",
+    "cosine",
+    "tangent",
+    "arithmetic progression",
+    "geometric progression",
+    "binomial",
+    "sequences and series"
+   ],
+   "questions": [
+    [
+     "What is the value of sin 90°?",
+     "1",
+     "0",
+     "0.5"
+    ],
+    [
+     "Which number comes next: 3, 6, 12, 24?",
+     "48",
+     "36",
+     "30"
+    ]
+   ]
+  },
+  {
+   "id": "sta111.centre",
+   "course": "sta111",
+   "label": "Mean, median and mode",
+   "keys": [
+    "median",
+    "mean",
+    "central tendency",
+    "averages",
+    "modal"
+   ],
+   "questions": [
+    [
+     "What is the median of 7, 3 and 9?",
+     "7",
+     "3",
+     "9"
+    ],
+    [
+     "What is the mean of 2, 4 and 9?",
+     "5",
+     "4",
+     "9"
+    ]
+   ]
+  },
+  {
+   "id": "sta111.spread",
+   "course": "sta111",
+   "label": "Measures of spread",
+   "keys": [
+    "variance",
+    "standard deviation",
+    "dispersion",
+    "quartile",
+    "interquartile"
+   ],
+   "questions": [
+    [
+     "What is the range of 4, 10 and 6?",
+     "6",
+     "10",
+     "4"
+    ],
+    [
+     "What does a larger standard deviation suggest?",
+     "The values are more spread out",
+     "The values are all equal",
+     "There are fewer values"
+    ]
+   ]
+  },
+  {
+   "id": "sta111.present",
+   "course": "sta111",
+   "label": "Presenting data",
+   "keys": [
+    "histogram",
+    "bar chart",
+    "pie chart",
+    "frequency distribution",
+    "frequency table",
+    "presentation of data",
+    "sampling"
+   ],
+   "questions": [
+    [
+     "Which chart shows how often values fall into number ranges?",
+     "A histogram",
+     "A flowchart",
+     "An organisation chart"
+    ],
+    [
+     "What is the frequency of a value?",
+     "How many times it occurs",
+     "How large it is",
+     "Its distance from zero"
+    ]
+   ]
+  },
+  {
+   "id": "cos201.vars",
+   "course": "cos201",
+   "label": "Variables and data types",
+   "keys": [
+    "variable",
+    "data type",
+    "integer",
+    "string",
+    "operator",
+    "declaration",
+    "assignment statement"
+   ],
+   "questions": [
+    [
+     "x is set to 5, then x = x + 2 runs. What is x?",
+     "7",
+     "5",
+     "2"
+    ],
+    [
+     "Which of these is a string?",
+     "\"42\" written inside quotation marks",
+     "42 without quotation marks",
+     "true"
+    ]
+   ]
+  },
+  {
+   "id": "cos201.control",
+   "course": "cos201",
+   "label": "Conditions and loops",
+   "keys": [
+    "for loop",
+    "while loop",
+    "if statement",
+    "conditional",
+    "control flow",
+    "iteration",
+    "looping"
+   ],
+   "questions": [
+    [
+     "i starts at 0 and increases by 1. How many times does a loop run while i < 3?",
+     "3",
+     "2",
+     "4"
+    ],
+    [
+     "When does the else part of an if statement run?",
+     "When the condition is false",
+     "Every time",
+     "Before the condition is checked"
+    ]
+   ]
+  },
+  {
+   "id": "cos201.func",
+   "course": "cos201",
+   "label": "Functions and arrays",
+   "keys": [
+    "function",
+    "parameter",
+    "return value",
+    "arrays",
+    "array",
+    "recursion"
+   ],
+   "questions": [
+    [
+     "In C, Java, Python and JavaScript, what is the index of the first item in an array or list?",
+     "0",
+     "1",
+     "−1"
+    ],
+    [
+     "What is a parameter?",
+     "A named input to a function",
+     "A kind of loop",
+     "A saved file"
+    ]
+   ]
+  },
+  {
+   "id": "cos202.classes",
+   "course": "cos202",
+   "label": "Classes and objects",
+   "keys": [
+    "classes",
+    "objects",
+    "classes and objects",
+    "object-oriented",
+    "object oriented",
+    "constructor",
+    "instance"
+   ],
+   "questions": [
+    [
+     "What is an object?",
+     "An instance created from a class",
+     "A comment in the code",
+     "A type of file only"
+    ],
+    [
+     "What is a constructor used for?",
+     "Setting up a new object",
+     "Deleting the program",
+     "Drawing a flowchart"
+    ]
+   ]
+  },
+  {
+   "id": "cos202.oop",
+   "course": "cos202",
+   "label": "Inheritance and encapsulation",
+   "keys": [
+    "inheritance",
+    "encapsulation",
+    "polymorphism",
+    "subclass",
+    "superclass",
+    "abstraction"
+   ],
+   "questions": [
+    [
+     "What does encapsulation do?",
+     "Controls access to an object’s data through its methods",
+     "Copies every object twice",
+     "Removes the need for functions"
+    ],
+    [
+     "What does a subclass get from its superclass?",
+     "Attributes and behaviour it can reuse or change",
+     "Nothing at all",
+     "Only the file name"
+    ]
+   ]
+  },
+  {
+   "id": "cos202.errors",
+   "course": "cos202",
+   "label": "Exceptions and files",
+   "keys": [
+    "exception",
+    "try catch",
+    "error handling",
+    "file handling",
+    "file input",
+    "file output",
+    "debugging"
+   ],
+   "questions": [
+    [
+     "What is exception handling for?",
+     "Responding to errors that occur while a program runs",
+     "Making a program longer",
+     "Choosing screen colours"
+    ],
+    [
+     "Why close a file after using it?",
+     "To release it and make sure writes are saved",
+     "To delete its contents",
+     "To rename it"
+    ]
+   ]
+  },
+  {
+   "id": "csc203.logic",
+   "course": "csc203",
+   "label": "Logic",
+   "keys": [
+    "propositional logic",
+    "truth table",
+    "predicate",
+    "logical connective",
+    "proposition",
+    "boolean logic"
+   ],
+   "questions": [
+    [
+     "When is \"p AND q\" true?",
+     "Only when both p and q are true",
+     "When either one is true",
+     "Only when both are false"
+    ],
+    [
+     "What is NOT (true)?",
+     "false",
+     "true",
+     "undefined by logic"
+    ]
+   ]
+  },
+  {
+   "id": "csc203.sets",
+   "course": "csc203",
+   "label": "Sets, relations and functions",
+   "keys": [
+    "relation",
+    "set theory",
+    "injective",
+    "surjective",
+    "cartesian product",
+    "equivalence relation"
+   ],
+   "questions": [
+    [
+     "How many subsets does a set with 3 items have?",
+     "8",
+     "3",
+     "6"
+    ],
+    [
+     "What must a function do for each input in its domain?",
+     "Give exactly one output",
+     "Give two outputs",
+     "Give no output"
+    ]
+   ]
+  },
+  {
+   "id": "csc203.graphs",
+   "course": "csc203",
+   "label": "Graphs and trees",
+   "keys": [
+    "graph theory",
+    "vertices",
+    "vertex",
+    "edges",
+    "trees",
+    "directed graph",
+    "adjacency"
+   ],
+   "questions": [
+    [
+     "What does a graph consist of?",
+     "Vertices and edges",
+     "Rows and fonts",
+     "Loops and strings"
+    ],
+    [
+     "How many edges does a tree with 5 vertices have?",
+     "4",
+     "5",
+     "6"
+    ]
+   ]
+  },
+  {
+   "id": "ift211.gates",
+   "course": "ift211",
+   "label": "Logic gates",
+   "keys": [
+    "logic gate",
+    "logic gates",
+    "nand",
+    "nor gate",
+    "xor",
+    "inverter"
+   ],
+   "questions": [
+    [
+     "When does an AND gate output 1?",
+     "When all its inputs are 1",
+     "When any input is 1",
+     "When all inputs are 0"
+    ],
+    [
+     "When does a two-input XOR gate output 1?",
+     "When the inputs differ",
+     "When the inputs match",
+     "Never"
+    ]
+   ]
+  },
+  {
+   "id": "ift211.bool",
+   "course": "ift211",
+   "label": "Boolean algebra",
+   "keys": [
+    "boolean algebra",
+    "karnaugh",
+    "de morgan",
+    "minterm",
+    "maxterm",
+    "boolean expression"
+   ],
+   "questions": [
+    [
+     "Using Boolean algebra, what is A + A?",
+     "A",
+     "2A",
+     "0"
+    ],
+    [
+     "Which equals NOT (A AND B)?",
+     "(NOT A) OR (NOT B)",
+     "(NOT A) AND (NOT B)",
+     "A OR B"
+    ]
+   ]
+  },
+  {
+   "id": "ift211.circuits",
+   "course": "ift211",
+   "label": "Combinational and sequential circuits",
+   "keys": [
+    "flip-flop",
+    "flip flop",
+    "multiplexer",
+    "adder",
+    "combinational",
+    "sequential circuit",
+    "register",
+    "counter circuit"
+   ],
+   "questions": [
+    [
+     "What can a flip-flop store?",
+     "One bit",
+     "One file",
+     "One byte"
+    ],
+    [
+     "What does a half adder produce?",
+     "A sum and a carry",
+     "Only a product",
+     "A memory address"
+    ]
+   ]
+  },
+  {
+   "id": "ift212.cpu",
+   "course": "ift212",
+   "label": "The processor and instructions",
+   "keys": [
+    "processor",
+    "instruction set",
+    "fetch execute",
+    "fetch-execute",
+    "arithmetic logic unit",
+    "control unit",
+    "pipelining",
+    "pipeline"
+   ],
+   "questions": [
+    [
+     "What is the first stage of the basic instruction cycle?",
+     "Fetch",
+     "Store",
+     "Print"
+    ],
+    [
+     "Which unit performs addition and comparisons?",
+     "The arithmetic logic unit",
+     "The power supply",
+     "The keyboard controller"
+    ]
+   ]
+  },
+  {
+   "id": "ift212.memory",
+   "course": "ift212",
+   "label": "The memory hierarchy",
+   "keys": [
+    "cache",
+    "memory hierarchy",
+    "ram",
+    "rom",
+    "main memory",
+    "virtual memory",
+    "secondary storage"
+   ],
+   "questions": [
+    [
+     "Which is usually fastest to access?",
+     "A processor register",
+     "Main memory",
+     "A hard disk"
+    ],
+    [
+     "Why does a computer use cache?",
+     "To keep frequently used data close to the processor",
+     "To store files permanently",
+     "To cool the processor"
+    ]
+   ]
+  },
+  {
+   "id": "ift212.io",
+   "course": "ift212",
+   "label": "Input, output and buses",
+   "keys": [
+    "bus",
+    "interrupt",
+    "input/output",
+    "i/o",
+    "dma",
+    "direct memory access",
+    "peripherals"
+   ],
+   "questions": [
+    [
+     "What does an interrupt do?",
+     "Signals the processor that something needs attention",
+     "Erases memory",
+     "Increases screen size"
+    ],
+    [
+     "What is a bus in a computer?",
+     "A shared path that carries signals between parts",
+     "A storage disk",
+     "A programming language"
+    ]
+   ]
+  },
+  {
+   "id": "sen201.reqs",
+   "course": "sen201",
+   "label": "Requirements",
+   "keys": [
+    "requirement",
+    "requirements",
+    "stakeholder",
+    "use case",
+    "user story",
+    "requirements elicitation"
+   ],
+   "questions": [
+    [
+     "Which is a testable requirement?",
+     "The system must reject a score above 100",
+     "The system should be nice",
+     "Users will love the system"
+    ],
+    [
+     "Why speak to stakeholders?",
+     "To learn what the software needs to do",
+     "To avoid writing tests",
+     "To choose a font"
+    ]
+   ]
+  },
+  {
+   "id": "sen201.process",
+   "course": "sen201",
+   "label": "Development processes and design",
+   "keys": [
+    "software process",
+    "waterfall",
+    "agile",
+    "scrum",
+    "design pattern",
+    "software design",
+    "uml",
+    "life cycle",
+    "lifecycle"
+   ],
+   "questions": [
+    [
+     "How does an agile approach usually deliver software?",
+     "In small increments with regular feedback",
+     "All at once after several years",
+     "Without talking to users"
+    ],
+    [
+     "What does modular design help with?",
+     "Changing one part with less effect on others",
+     "Making every part depend on every other part",
+     "Removing the need to test"
+    ]
+   ]
+  },
+  {
+   "id": "sen201.testing",
+   "course": "sen201",
+   "label": "Testing and maintenance",
+   "keys": [
+    "testing",
+    "unit test",
+    "integration test",
+    "maintenance",
+    "version control",
+    "verification",
+    "validation"
+   ],
+   "questions": [
+    [
+     "What does a unit test check?",
+     "A small piece of code on its own",
+     "The company’s sales",
+     "Only the screen layout"
+    ],
+    [
+     "Why use version control?",
+     "To track changes and recover earlier versions",
+     "To speed up the processor",
+     "To replace requirements"
+    ]
+   ]
+  },
+  {
+   "id": "ent211.problem",
+   "course": "ent211",
+   "label": "Finding a real problem",
+   "keys": [
+    "opportunity",
+    "problem identification",
+    "customer discovery",
+    "market research",
+    "entrepreneurship",
+    "target customer"
+   ],
+   "questions": [
+    [
+     "What is the best first question about a new idea?",
+     "Who has this problem, and how do they cope now?",
+     "What colour is the logo?",
+     "How large is the office?"
+    ],
+    [
+     "Which gives stronger evidence of need?",
+     "People describing a recent time the problem cost them",
+     "Friends saying the idea sounds cool",
+     "The founder liking it"
+    ]
+   ]
+  },
+  {
+   "id": "ent211.model",
+   "course": "ent211",
+   "label": "Business model and value",
+   "keys": [
+    "business model",
+    "value proposition",
+    "revenue",
+    "pricing",
+    "cost structure",
+    "business plan",
+    "lean canvas"
+   ],
+   "questions": [
+    [
+     "What is a value proposition?",
+     "Why a customer would choose the product",
+     "The founder’s salary",
+     "The number of rooms in the office"
+    ],
+    [
+     "A product earns ₦500 per sale and costs ₦300 to deliver. What is left per sale before other costs?",
+     "₦200",
+     "₦800",
+     "₦300"
+    ]
+   ]
+  },
+  {
+   "id": "ent211.mvp",
+   "course": "ent211",
+   "label": "Testing and launching",
+   "keys": [
+    "minimum viable product",
+    "prototype",
+    "mvp",
+    "idea validation",
+    "startup",
+    "launch",
+    "pitch"
+   ],
+   "questions": [
+    [
+     "What is a minimum viable product for?",
+     "Learning from real users with the least necessary work",
+     "Shipping every possible feature",
+     "Avoiding feedback"
+    ],
+    [
+     "An early test shows that no one wants a feature. What is sensible?",
+     "Use the evidence to change or drop it",
+     "Hide the result",
+     "Build more of it"
+    ]
+   ]
+  },
+  {
+   "id": "csc301.linear",
+   "course": "csc301",
+   "label": "Lists, stacks and queues",
+   "keys": [
+    "linked list",
+    "stack",
+    "queue",
+    "array list",
+    "fifo",
+    "lifo"
+   ],
+   "questions": [
+    [
+     "Which structure serves first in, first out?",
+     "A queue",
+     "A stack",
+     "A set"
+    ],
+    [
+     "Which item does a stack remove first?",
+     "The one added most recently",
+     "The one added first",
+     "The smallest one"
+    ]
+   ]
+  },
+  {
+   "id": "csc301.trees",
+   "course": "csc301",
+   "label": "Trees and graphs",
+   "keys": [
+    "binary tree",
+    "binary search tree",
+    "heap",
+    "tree traversal",
+    "graph traversal",
+    "breadth-first",
+    "depth-first"
+   ],
+   "questions": [
+    [
+     "In a binary search tree, where do smaller keys go?",
+     "To the left",
+     "To the right",
+     "Always at the root"
+    ],
+    [
+     "Which search of a graph visits near vertices before far ones?",
+     "Breadth-first search",
+     "Depth-first search",
+     "Binary search"
+    ]
+   ]
+  },
+  {
+   "id": "csc301.hash",
+   "course": "csc301",
+   "label": "Hashing, searching and sorting",
+   "keys": [
+    "hash table",
+    "hashing",
+    "sorting",
+    "binary search",
+    "merge sort",
+    "quick sort",
+    "quicksort",
+    "collision"
+   ],
+   "questions": [
+    [
+     "What is a hash table good at?",
+     "Finding a value by its key quickly on average",
+     "Keeping items sorted automatically",
+     "Using no memory"
+    ],
+    [
+     "What is a hash collision?",
+     "Two keys mapping to the same position",
+     "Two programs closing",
+     "A table with no keys"
+    ]
+   ]
+  },
+  {
+   "id": "csc308.process",
+   "course": "csc308",
+   "label": "Processes and scheduling",
+   "keys": [
+    "processes",
+    "process management",
+    "process scheduling",
+    "scheduling",
+    "thread",
+    "context switch",
+    "cpu scheduling"
+   ],
+   "questions": [
+    [
+     "What is a process?",
+     "A program that is running",
+     "A network cable",
+     "A folder"
+    ],
+    [
+     "What does the scheduler decide?",
+     "Which ready task runs next",
+     "What the user types",
+     "The screen brightness"
+    ]
+   ]
+  },
+  {
+   "id": "csc308.memory",
+   "course": "csc308",
+   "label": "Memory management",
+   "keys": [
+    "paging",
+    "virtual memory",
+    "segmentation",
+    "memory management",
+    "page fault",
+    "swapping"
+   ],
+   "questions": [
+    [
+     "What does virtual memory give a process?",
+     "Its own view of memory addresses",
+     "A second keyboard",
+     "A faster network"
+    ],
+    [
+     "What causes a page fault?",
+     "Accessing a page that is not currently in memory",
+     "Closing a window",
+     "Saving a file name"
+    ]
+   ]
+  },
+  {
+   "id": "csc308.sync",
+   "course": "csc308",
+   "label": "Files, concurrency and deadlock",
+   "keys": [
+    "file system",
+    "deadlock",
+    "semaphore",
+    "mutex",
+    "synchronisation",
+    "synchronization",
+    "concurrency",
+    "critical section"
+   ],
+   "questions": [
+    [
+     "Why use a lock between threads?",
+     "To protect shared data from conflicting changes",
+     "To make the disk larger",
+     "To hide the program"
+    ],
+    [
+     "What is a deadlock?",
+     "Tasks waiting on each other so none can continue",
+     "A deleted file",
+     "A very fast loop"
+    ]
+   ]
+  },
+  {
+   "id": "csc309.search",
+   "course": "csc309",
+   "label": "Search and problem solving",
+   "keys": [
+    "heuristic",
+    "state space",
+    "search algorithm",
+    "a* search",
+    "minimax",
+    "intelligent agent"
+   ],
+   "questions": [
+    [
+     "What is a heuristic in search?",
+     "An estimate that guides the search",
+     "A guaranteed final answer",
+     "A type of database"
+    ],
+    [
+     "Which search expands the shallowest unexplored states first?",
+     "Breadth-first search",
+     "Depth-first search",
+     "Random guessing"
+    ]
+   ]
+  },
+  {
+   "id": "csc309.knowledge",
+   "course": "csc309",
+   "label": "Knowledge and reasoning",
+   "keys": [
+    "knowledge representation",
+    "inference",
+    "expert system",
+    "reasoning",
+    "bayes",
+    "rule-based"
+   ],
+   "questions": [
+    [
+     "What does an inference step do?",
+     "Derives a new conclusion from known facts and rules",
+     "Deletes the facts",
+     "Prints the code"
+    ],
+    [
+     "Which parts does a rule-based expert system combine?",
+     "A knowledge base and an inference engine",
+     "A monitor and a printer",
+     "A router and a switch"
+    ]
+   ]
+  },
+  {
+   "id": "csc309.learning",
+   "course": "csc309",
+   "label": "Machine learning",
+   "keys": [
+    "machine learning",
+    "supervised",
+    "unsupervised",
+    "training data",
+    "classification",
+    "neural network",
+    "regression",
+    "overfitting"
+   ],
+   "questions": [
+    [
+     "What does supervised learning use?",
+     "Examples with known answers",
+     "No data at all",
+     "Only the screen layout"
+    ],
+    [
+     "Why test a model on data it has not seen?",
+     "To estimate how well it generalises",
+     "To make training slower",
+     "To hide its errors"
+    ]
+   ]
+  },
+  {
+   "id": "cyb201.basics",
+   "course": "cyb201",
+   "label": "Security principles and threats",
+   "keys": [
+    "confidentiality",
+    "integrity",
+    "availability",
+    "threat",
+    "vulnerability",
+    "security risk",
+    "malware",
+    "phishing",
+    "social engineering"
+   ],
+   "questions": [
+    [
+     "What does confidentiality protect?",
+     "Information from people not allowed to see it",
+     "The speed of a computer",
+     "The colour of a page"
+    ],
+    [
+     "What is phishing?",
+     "Tricking someone into revealing information or acting unsafely",
+     "Repairing a network",
+     "Compressing a file"
+    ]
+   ]
+  },
+  {
+   "id": "cyb201.access",
+   "course": "cyb201",
+   "label": "Authentication and access control",
+   "keys": [
+    "authentication",
+    "authorisation",
+    "authorization",
+    "access control",
+    "password",
+    "multi-factor",
+    "two-factor",
+    "privilege"
+   ],
+   "questions": [
+    [
+     "What does authentication check?",
+     "Who someone is",
+     "What a page looks like",
+     "How large a file is"
+    ],
+    [
+     "What is least privilege?",
+     "Giving only the access a task needs",
+     "Giving everyone administrator access",
+     "Removing all passwords"
+    ]
+   ]
+  },
+  {
+   "id": "cyb201.crypto",
+   "course": "cyb201",
+   "label": "Encryption and defence",
+   "keys": [
+    "cryptography",
+    "encryption",
+    "decryption",
+    "hashing",
+    "firewall",
+    "digital signature",
+    "incident response"
+   ],
+   "questions": [
+    [
+     "How should passwords be stored?",
+     "As salted, slow hashes",
+     "As plain text",
+     "In the web address"
+    ],
+    [
+     "What does a firewall do?",
+     "Filters network traffic according to rules",
+     "Writes passwords for users",
+     "Cools a server"
+    ]
+   ]
+  },
+  {
+   "id": "dts304.keys",
+   "course": "dts304",
+   "label": "Tables and keys",
+   "keys": [
+    "relational model",
+    "primary key",
+    "foreign key",
+    "database",
+    "entity relationship",
+    "er diagram",
+    "relation schema"
+   ],
+   "questions": [
+    [
+     "What does a primary key do?",
+     "Identifies each row uniquely",
+     "Encrypts a table",
+     "Sorts the whole database"
+    ],
+    [
+     "What does a foreign key do?",
+     "Links a row to a key in another table",
+     "Deletes rows",
+     "Names the database"
+    ]
+   ]
+  },
+  {
+   "id": "dts304.sql",
+   "course": "dts304",
+   "label": "SQL queries",
+   "keys": [
+    "sql",
+    "select statement",
+    "join",
+    "query",
+    "queries",
+    "group by",
+    "where clause"
+   ],
+   "questions": [
+    [
+     "Which keyword filters rows?",
+     "WHERE",
+     "PAINT",
+     "OPEN"
+    ],
+    [
+     "What does a JOIN do?",
+     "Combines rows from related tables",
+     "Deletes a table",
+     "Renames a column"
+    ]
+   ]
+  },
+  {
+   "id": "dts304.design",
+   "course": "dts304",
+   "label": "Normalisation and transactions",
+   "keys": [
+    "normalisation",
+    "normalization",
+    "normal form",
+    "transaction",
+    "acid",
+    "functional dependency",
+    "redundancy"
+   ],
+   "questions": [
+    [
+     "What does normalisation mainly reduce?",
+     "Repeated data",
+     "The number of users",
+     "Screen size"
+    ],
+    [
+     "What happens if a transaction is rolled back?",
+     "Its changes are undone",
+     "It is saved twice",
+     "The database is deleted"
+    ]
+   ]
+  },
+  {
+   "id": "ict305.models",
+   "course": "ict305",
+   "label": "Network models and protocols",
+   "keys": [
+    "osi",
+    "tcp/ip",
+    "protocol",
+    "layers",
+    "tcp",
+    "udp",
+    "data communication",
+    "transmission"
+   ],
+   "questions": [
+    [
+     "Which protocol provides ordered, reliable delivery?",
+     "TCP",
+     "UDP",
+     "HTML"
+    ],
+    [
+     "What is a protocol?",
+     "An agreed set of rules for communication",
+     "A type of cable only",
+     "A user account"
+    ]
+   ]
+  },
+  {
+   "id": "ict305.address",
+   "course": "ict305",
+   "label": "IP addressing",
+   "keys": [
+    "ip address",
+    "subnet",
+    "subnetting",
+    "ipv4",
+    "ipv6",
+    "cidr",
+    "network mask"
+   ],
+   "questions": [
+    [
+     "How many usable host addresses does an IPv4 /26 network have?",
+     "62",
+     "64",
+     "30"
+    ],
+    [
+     "What is the subnet mask for /24?",
+     "255.255.255.0",
+     "255.255.0.0",
+     "255.0.0.0"
+    ]
+   ]
+  },
+  {
+   "id": "ict305.devices",
+   "course": "ict305",
+   "label": "Devices and services",
+   "keys": [
+    "router",
+    "network switch",
+    "switches",
+    "dns",
+    "dhcp",
+    "lan",
+    "wan",
+    "routing",
+    "network topology"
+   ],
+   "questions": [
+    [
+     "Which device forwards traffic between networks?",
+     "A router",
+     "A monitor",
+     "A keyboard"
+    ],
+    [
+     "What does DNS do?",
+     "Translates domain names into records such as IP addresses",
+     "Charges devices",
+     "Encrypts every disk"
+    ]
+   ]
+  },
+  {
+   "id": "csc322.landscape",
+   "course": "csc322",
+   "label": "Emerging technologies",
+   "keys": [
+    "emerging technologies",
+    "cloud computing",
+    "internet of things",
+    "blockchain",
+    "artificial reality",
+    "virtual reality",
+    "quantum computing",
+    "edge computing"
+   ],
+   "questions": [
+    [
+     "What does cloud computing provide?",
+     "Computing resources over a network on demand",
+     "Weather forecasts only",
+     "A replacement for electricity"
+    ],
+    [
+     "What is the Internet of Things?",
+     "Physical devices that sense or act and exchange data",
+     "A list of websites",
+     "A type of printer paper"
+    ]
+   ]
+  },
+  {
+   "id": "csc322.evaluate",
+   "course": "csc322",
+   "label": "Judging a new tool",
+   "keys": [
+    "technology evaluation",
+    "feasibility",
+    "adoption",
+    "trade-off",
+    "technology assessment"
+   ],
+   "questions": [
+    [
+     "What should come first when judging a new tool?",
+     "The problem it needs to solve",
+     "How popular its name is",
+     "The colour of its website"
+    ],
+    [
+     "How can a claim about a tool be checked fairly?",
+     "A small experiment with a clear measure",
+     "Repeating the advertisement",
+     "Asking only its seller"
+    ]
+   ]
+  },
+  {
+   "id": "csc322.innovation",
+   "course": "csc322",
+   "label": "Innovation practice",
+   "keys": [
+    "innovation",
+    "prototyping",
+    "design thinking",
+    "research and development",
+    "intellectual property"
+   ],
+   "questions": [
+    [
+     "What is a prototype for?",
+     "Testing an idea early",
+     "Proving no changes are needed",
+     "Replacing user feedback"
+    ],
+    [
+     "In design thinking, what does the empathy stage focus on?",
+     "Understanding the people affected",
+     "Writing the final code",
+     "Setting the sale price"
+    ]
+   ]
+  },
+  {
+   "id": "csc401.bigo",
+   "course": "csc401",
+   "label": "Complexity analysis",
+   "keys": [
+    "big o",
+    "time complexity",
+    "space complexity",
+    "asymptotic",
+    "complexity analysis",
+    "worst case"
+   ],
+   "questions": [
+    [
+     "What does Big O notation describe?",
+     "How cost grows as input size grows",
+     "The number of code comments",
+     "The screen resolution"
+    ],
+    [
+     "What is the time cost of checking every item once in a list of n items?",
+     "O(n)",
+     "O(1)",
+     "O(log n)"
+    ]
+   ]
+  },
+  {
+   "id": "csc401.design",
+   "course": "csc401",
+   "label": "Algorithm design methods",
+   "keys": [
+    "divide and conquer",
+    "dynamic programming",
+    "greedy",
+    "backtracking",
+    "recurrence"
+   ],
+   "questions": [
+    [
+     "What does divide and conquer do?",
+     "Splits a problem into smaller ones and combines the results",
+     "Deletes half the answers",
+     "Tries inputs at random only"
+    ],
+    [
+     "When is dynamic programming useful?",
+     "When smaller subproblems repeat",
+     "When there is no problem",
+     "Only for drawing graphics"
+    ]
+   ]
+  },
+  {
+   "id": "csc401.classic",
+   "course": "csc401",
+   "label": "Searching, graphs and hard problems",
+   "keys": [
+    "shortest path",
+    "dijkstra",
+    "np-complete",
+    "np complete",
+    "spanning tree",
+    "binary search"
+   ],
+   "questions": [
+    [
+     "What does binary search require?",
+     "Sorted data",
+     "Data with no numbers",
+     "Exactly ten items"
+    ],
+    [
+     "What kind of edge weights does Dijkstra’s algorithm require?",
+     "Non-negative weights",
+     "Negative weights only",
+     "No weights may be equal"
+    ]
+   ]
+  },
+  {
+   "id": "csc402.privacy",
+   "course": "csc402",
+   "label": "Privacy and data protection",
+   "keys": [
+    "privacy",
+    "data protection",
+    "consent",
+    "personal data",
+    "surveillance",
+    "ndpr"
+   ],
+   "questions": [
+    [
+     "Which follows data minimisation?",
+     "Collecting only what the purpose needs",
+     "Collecting everything in case it is useful",
+     "Sharing data by default"
+    ],
+    [
+     "What should informed consent be?",
+     "Freely given with a clear explanation",
+     "Assumed from silence",
+     "Hidden in unrelated text"
+    ]
+   ]
+  },
+  {
+   "id": "csc402.law",
+   "course": "csc402",
+   "label": "Law and intellectual property",
+   "keys": [
+    "intellectual property",
+    "copyright",
+    "patent",
+    "software licence",
+    "software license",
+    "cybercrime",
+    "legal"
+   ],
+   "questions": [
+    [
+     "What does copyright generally protect in software?",
+     "The expression, such as the source code",
+     "Every idea anyone may have",
+     "The electricity used"
+    ],
+    [
+     "What does an open-source licence set out?",
+     "The terms for using, changing and sharing the code",
+     "That no terms exist",
+     "The price of the computer"
+    ]
+   ]
+  },
+  {
+   "id": "csc402.ethics",
+   "course": "csc402",
+   "label": "Professional ethics",
+   "keys": [
+    "ethics",
+    "ethical",
+    "professional conduct",
+    "code of conduct",
+    "responsibility",
+    "bias"
+   ],
+   "questions": [
+    [
+     "You find a flaw that exposes user records. What is the responsible step?",
+     "Report it to those who can fix it without exploiting it",
+     "Download the records to prove it",
+     "Post the records online"
+    ],
+    [
+     "Why check an automated decision system for bias?",
+     "It may treat groups unfairly",
+     "Bias makes the code shorter",
+     "Checks are only for hardware"
+    ]
+   ]
+  },
+  {
+   "id": "ins401.plan",
+   "course": "ins401",
+   "label": "Scope and planning",
+   "keys": [
+    "project scope",
+    "work breakdown",
+    "project charter",
+    "milestone",
+    "deliverable",
+    "project planning",
+    "stakeholder"
+   ],
+   "questions": [
+    [
+     "What does project scope describe?",
+     "What is and is not included",
+     "Only the team name",
+     "The office furniture"
+    ],
+    [
+     "What is a milestone?",
+     "A significant point used to track progress",
+     "A programming error",
+     "A payment card"
+    ]
+   ]
+  },
+  {
+   "id": "ins401.schedule",
+   "course": "ins401",
+   "label": "Scheduling and cost",
+   "keys": [
+    "gantt",
+    "critical path",
+    "project schedule",
+    "cost estimation",
+    "budget",
+    "pert"
+   ],
+   "questions": [
+    [
+     "What happens if a task on the critical path is delayed, with nothing else changed?",
+     "The finish date is delayed",
+     "The project finishes earlier",
+     "Nothing can ever be affected"
+    ],
+    [
+     "What does a Gantt chart show?",
+     "Tasks across time",
+     "Database keys",
+     "Network addresses"
+    ]
+   ]
+  },
+  {
+   "id": "ins401.team",
+   "course": "ins401",
+   "label": "Teams, risk and agile work",
+   "keys": [
+    "risk management",
+    "agile",
+    "scrum",
+    "sprint",
+    "project team",
+    "communication plan"
+   ],
+   "questions": [
+    [
+     "What is a project risk?",
+     "An uncertain event that could affect the project",
+     "A finished task",
+     "A team member’s name"
+    ],
+    [
+     "What is a sprint in Scrum?",
+     "A fixed period for producing a usable increment",
+     "A race between computers",
+     "The final report"
+    ]
+   ]
+  },
+  {
+   "id": "cos409.question",
+   "course": "cos409",
+   "label": "Research questions and literature",
+   "keys": [
+    "research question",
+    "literature review",
+    "hypothesis",
+    "problem statement",
+    "research gap"
+   ],
+   "questions": [
+    [
+     "Which is a focused research question?",
+     "How does reminder timing affect attendance in one department?",
+     "Is technology good?",
+     "What is everything about computers?"
+    ],
+    [
+     "What is a literature review for?",
+     "Showing what is known and where the gap is",
+     "Copying other work",
+     "Listing favourite books"
+    ]
+   ]
+  },
+  {
+   "id": "cos409.method",
+   "course": "cos409",
+   "label": "Methods and data",
+   "keys": [
+    "methodology",
+    "qualitative",
+    "quantitative",
+    "survey",
+    "questionnaire",
+    "sampling",
+    "experiment",
+    "research design"
+   ],
+   "questions": [
+    [
+     "Which is quantitative data?",
+     "The number of minutes spent on a task",
+     "A description of how a person felt",
+     "A free-text opinion"
+    ],
+    [
+     "Why describe your method clearly?",
+     "So others can judge and repeat the work",
+     "To make the report longer",
+     "To hide the results"
+    ]
+   ]
+  },
+  {
+   "id": "cos409.report",
+   "course": "cos409",
+   "label": "Technical writing and citation",
+   "keys": [
+    "technical report",
+    "citation",
+    "referencing",
+    "plagiarism",
+    "abstract",
+    "apa",
+    "ieee"
+   ],
+   "questions": [
+    [
+     "What does an abstract do?",
+     "Summarises the work briefly",
+     "Lists every source in full",
+     "Replaces the results"
+    ],
+    [
+     "When must a source be cited?",
+     "When its ideas or words are used",
+     "Only when copying a whole book",
+     "Never for websites"
+    ]
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "id": "cs50",
+   "course": "cos101",
+   "title": "CS50x: Introduction to Computer Science",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/x/",
+   "cost": "free"
+  },
+  {
+   "id": "cs50p",
+   "course": "cos102",
+   "title": "CS50P: Introduction to Programming with Python",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/python/",
+   "cost": "free"
+  },
+  {
+   "id": "algebra",
+   "course": "mth101",
+   "title": "College Algebra 2e (open textbook)",
+   "provider": "OpenStax",
+   "url": "https://openstax.org/books/college-algebra-2e/pages/preface",
+   "cost": "free"
+  },
+  {
+   "id": "stats",
+   "course": "sta111",
+   "title": "Free statistics course",
+   "provider": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/free-statistics-course/",
+   "cost": "free"
+  },
+  {
+   "id": "jsarr",
+   "course": "cos201",
+   "title": "Array methods",
+   "provider": "The Modern JavaScript Tutorial",
+   "url": "https://javascript.info/array-methods",
+   "cost": "free"
+  },
+  {
+   "id": "cs50p2",
+   "course": "cos201",
+   "title": "CS50P: Introduction to Programming with Python",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/python/",
+   "cost": "free"
+  },
+  {
+   "id": "javamooc",
+   "course": "cos202",
+   "title": "Java Programming (no longer updated)",
+   "provider": "University of Helsinki",
+   "url": "https://java-programming.mooc.fi/",
+   "cost": "free"
+  },
+  {
+   "id": "javaudemy",
+   "course": "cos202",
+   "title": "Java programming masterclass",
+   "provider": "Udemy",
+   "url": "https://www.udemy.com/course/java-the-complete-java-developer-course/",
+   "cost": "paid"
+  },
+  {
+   "id": "discrete",
+   "course": "csc203",
+   "title": "6.042J Mathematics for Computer Science",
+   "provider": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-spring-2015/",
+   "cost": "free"
+  },
+  {
+   "id": "n2t",
+   "course": "ift211",
+   "title": "Nand to Tetris: build a computer",
+   "provider": "Nand2Tetris",
+   "url": "https://www.nand2tetris.org/",
+   "cost": "free"
+  },
+  {
+   "id": "n2t2",
+   "course": "ift212",
+   "title": "Nand to Tetris: build a computer",
+   "provider": "Nand2Tetris",
+   "url": "https://www.nand2tetris.org/",
+   "cost": "free"
+  },
+  {
+   "id": "n2tc",
+   "course": "ift212",
+   "title": "Build a Modern Computer from First Principles",
+   "provider": "Coursera",
+   "url": "https://www.coursera.org/learn/build-a-computer",
+   "cost": "paid"
+  },
+  {
+   "id": "swcon",
+   "course": "sen201",
+   "title": "6.005 Software Construction",
+   "provider": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-005-software-construction-spring-2016/",
+   "cost": "free"
+  },
+  {
+   "id": "yc",
+   "course": "ent211",
+   "title": "Startup School",
+   "provider": "Y Combinator",
+   "url": "https://www.startupschool.org/",
+   "cost": "free"
+  },
+  {
+   "id": "dsa",
+   "course": "csc301",
+   "title": "6.006 Introduction to Algorithms",
+   "provider": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/",
+   "cost": "free"
+  },
+  {
+   "id": "dsaudemy",
+   "course": "csc301",
+   "title": "Master the Coding Interview: Data Structures and Algorithms",
+   "provider": "Udemy",
+   "url": "https://www.udemy.com/course/master-the-coding-interview-data-structures-algorithms/",
+   "cost": "paid"
+  },
+  {
+   "id": "ostep",
+   "course": "csc308",
+   "title": "Operating Systems: Three Easy Pieces",
+   "provider": "Remzi and Andrea Arpaci-Dusseau",
+   "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/",
+   "cost": "free"
+  },
+  {
+   "id": "cs50ai",
+   "course": "csc309",
+   "title": "CS50 Introduction to Artificial Intelligence with Python",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/ai/",
+   "cost": "free"
+  },
+  {
+   "id": "mlspec",
+   "course": "csc309",
+   "title": "Machine Learning Specialization",
+   "provider": "Coursera",
+   "url": "https://www.coursera.org/specializations/machine-learning-introduction",
+   "cost": "paid"
+  },
+  {
+   "id": "cs50sec",
+   "course": "cyb201",
+   "title": "CS50 Introduction to Cybersecurity",
+   "provider": "Harvard University",
+   "url": "https://cs50.harvard.edu/cybersecurity/",
+   "cost": "free"
+  },
+  {
+   "id": "gcyber",
+   "course": "cyb201",
+   "title": "Google Cybersecurity Professional Certificate",
+   "provider": "Coursera",
+   "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+   "cost": "paid"
+  },
+  {
+   "id": "reldb",
+   "course": "dts304",
+   "title": "Database design course (video)",
+   "provider": "freeCodeCamp on YouTube",
+   "url": "https://youtu.be/26ls5lNiijk",
+   "cost": "free"
+  },
+  {
+   "id": "sqljoin",
+   "course": "dts304",
+   "title": "SQL queries with joins",
+   "provider": "SQLBolt",
+   "url": "https://sqlbolt.com/lesson/select_queries_with_joins",
+   "cost": "free"
+  },
+  {
+   "id": "sqlboot",
+   "course": "dts304",
+   "title": "The Complete SQL Bootcamp",
+   "provider": "Udemy",
+   "url": "https://www.udemy.com/course/the-complete-sql-bootcamp/",
+   "cost": "paid"
+  },
+  {
+   "id": "subnet",
+   "course": "ict305",
+   "title": "Subnetting Mastery",
+   "provider": "Practical Networking",
+   "url": "https://www.practicalnetworking.net/stand-alone/subnetting-mastery/",
+   "cost": "free"
+  },
+  {
+   "id": "ipudemy",
+   "course": "ict305",
+   "title": "IP Addressing and Subnetting",
+   "provider": "Udemy",
+   "url": "https://www.udemy.com/course/ip-addressing-subnetting/",
+   "cost": "paid"
+  },
+  {
+   "id": "algo2",
+   "course": "csc401",
+   "title": "6.046J Design and Analysis of Algorithms",
+   "provider": "MIT OpenCourseWare",
+   "url": "https://ocw.mit.edu/courses/6-046j-design-and-analysis-of-algorithms-spring-2015/",
+   "cost": "free"
+  },
+  {
+   "id": "markkula",
+   "course": "csc402",
+   "title": "Ethics in Technology Practice",
+   "provider": "Markkula Center, Santa Clara University",
+   "url": "https://www.scu.edu/ethics-in-technology-practice/",
+   "cost": "free"
+  },
+  {
+   "id": "scrum",
+   "course": "ins401",
+   "title": "The Scrum Guide",
+   "provider": "Scrum Guides",
+   "url": "https://scrumguides.org/scrum-guide.html",
+   "cost": "free"
+  },
+  {
+   "id": "gpm",
+   "course": "ins401",
+   "title": "Google Project Management Professional Certificate",
+   "provider": "Coursera",
+   "url": "https://www.coursera.org/professional-certificates/google-project-management",
+   "cost": "paid"
+  },
+  {
+   "id": "techwrite",
+   "course": "cos409",
+   "title": "Technical Writing courses",
+   "provider": "Google for Developers",
+   "url": "https://developers.google.com/tech-writing",
+   "cost": "free"
+  }
+ ]
+}

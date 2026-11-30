@@ -16,13 +16,24 @@ const ICON = { chat:'M4 5h16v11H9l-5 4z', studies:'M4 4h6a2 2 0 012 2v14a3 3 0 0
   learn:'M12 3a9 9 0 100 18 9 9 0 000-18zM10 8l6 4-6 4z', portfolio:'M3 8h18v12H3zM9 8V4h6v4M3 13h18', path:'M12 3a9 9 0 100 18 9 9 0 000-18zM16 8l-2 6-6 2 2-6z',
   memory:'M12 4a4 4 0 00-4 4 4 4 0 000 8 4 4 0 008 0 4 4 0 000-8 4 4 0 00-4-4zM12 4v16', theme:'M20 14A8 8 0 0110 4a8 8 0 1010 10z' };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const VIEWS = { chat:'Agent', studies:'Studies', learn:'Learn', portfolio:'Portfolio', path:'Path', memory:'Memory' };
+const VIEWS = { map:'Course map', studies:'My courses', check:'Check', material:'Material', build:'Projects', learn:'Learn', chat:'Agent', community:'Community', portfolio:'Portfolio', path:'Path', memory:'Memory' };
+const GROUPS = [['map','Map',['map','studies','check','material'],'path'], ['build','Build',['build','learn'],'portfolio'], ['chat','Agent',['chat'],'chat'], ['community','Community',['community'],'community'], ['portfolio','Me',['portfolio','path','memory'],'me']];
+ICON.community = 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 3a4 4 0 010 8M22 21v-2a5 5 0 00-4-5';
+ICON.me = 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0';
+const OPEN = ['map','studies','check','material','build','community'];
+const Eco = window.Eco({ esc, link, state, render: () => render(), go: h => go(h), armed: () => armed,
+  confirm: k => { if (armed === k) { armed = ''; return true; } armed = k; render(); setTimeout(() => { if (armed === k) { armed = ''; render(); } }, 3000); return false; },
+  ask: text => { chat.draft = text; pane = 'chat'; go('#chat'); }, reply: r => { if (chat.loaded) absorb(r); } });
+const Study = window.Study({ esc, link, state, eco:Eco, render: () => render(), go: h => go(h), armed: () => armed,
+  confirm: k => { if (armed === k) { armed = ''; return true; } armed = k; render(); setTimeout(() => { if (armed === k) { armed = ''; render(); } }, 3000); return false; },
+  reply: r => { if (chat.loaded) absorb(r); }, message: () => page.actionError, top: () => { const p = $('#page'); if (p) p.scrollTop = 0; } });
+const open = v => Study.views.includes(v) ? Study : Eco;
 
-const blankIntro = () => ({ step:1, name:'', level:'', goalId:'', hours:6, exams:false, answers:{}, goals:[], questions:[], loading:true, error:'', saving:false });
+const blankIntro = () => ({ step:1, name:'', level:'', studyLevel:0, goalId:'', hours:6, budget:'', exams:false, answers:{}, goals:[], questions:[], loading:true, error:'', saving:false });
 const blankChat = () => ({ messages:[], suggestions:[], loaded:false, loading:false, sending:false, error:'', draft:'' });
 let view = '', arg = '', session = null, intro = blankIntro(), chat = blankChat();
 let task = null, taskId = '', taskBusy = false, taskError = '', work = '', explanation = '', saveTimer, saveNote = '';
-let page = { data:null, loading:false, error:'', busy:false }, proof = null, notes = '', nav = 0, armed = '', pane = 'chat';
+let page = { data:null, loading:false, error:'', busy:false }, proof = null, nav = 0, armed = '', pane = 'chat';
 
 /* theme preference stays in this browser */
 const store = { get(){ try { return localStorage.getItem('theme'); } catch { return null; } }, set(v){ try { localStorage.setItem('theme', v); } catch {} } };
@@ -35,6 +46,7 @@ async function route() {
   window.scrollTo(0, 0);
   if (!v) return render();
   if (v !== 'start' && !VIEWS[v]) return go('#');
+  if (OPEN.includes(v)) { page = { data:null, loading:false, error:'', busy:false }; proof = null; render(); return open(v).enter(v, arg); }
   if (!session) {
     page = { data:null, loading:true, error:'' }; renderGate();
     try { const s = await API.session(); if (n !== nav) return; session = s; }
@@ -44,11 +56,11 @@ async function route() {
   if (v === 'start') { if (session.onboarded) return go('#chat'); render(); return loadIntro(n); }
   page = { data:null, loading: v !== 'chat', error:'', busy:false }; proof = null;
   render();
-  if (v === 'chat') { if (!chat.loaded) loadChat(); if (taskId && !task) loadTask(); return; }
+  if (v === 'chat') { if (!chat.sending) loadChat(); if (taskId && !task) loadTask(); return; }
   loadPage(n);
 }
 async function loadPage(n = nav) {
-  const calls = { studies: API.topics, learn: API.courses, portfolio: API.portfolio, path: API.path, memory: API.memory };
+  const calls = { learn: API.courses, portfolio: API.portfolio, path: API.path, memory: API.memory };
   page.loading = true; page.error = ''; render();
   try {
     const data = await calls[view]();
@@ -64,7 +76,7 @@ async function loadPage(n = nav) {
 }
 
 /* landing */
-const FLOW = [['', 'You share what you are studying.'], ['reader', 'I pick out the skills in your lesson.'], ['client', 'I turn those skills into a practical problem.'],
+const FLOW = [['', 'You add the courses on your map.'], ['reader', 'I pick out the skills in your lesson.'], ['client', 'I turn those skills into a practical problem.'],
   ['', 'You work on a solution.'], ['reviewer', 'I check your work and show what to improve.'], ['scout', 'I recommend where to learn what you are missing.'], ['mentor', 'I use your progress and feedback to plan what comes next.']];
 let playing = 0;
 async function play() {
@@ -78,13 +90,15 @@ async function play() {
   if (still) log.scrollTop = 0;
 }
 function landing() {
-  const go2 = (c = '') => btn('Get started', 'open', '', 'lp-cta ' + c);
+  const go2 = (c = '') => btn('Map my courses', 'open', '', 'lp-cta ' + c);
   const jump = (id, t) => btn(t, 'jump', id, 'lp-links');
   const steps = [['Share','Tell the agent what you studied and what you want to try.','#ffc53d'],['Practise','Solve a task framed as a request from a client.','#ff8a65'],['Improve','Get feedback and hints, then try again.','#ff5c7a'],['Learn','Study a recommended course and answer questions on it.','#8a3ff0'],['Show','Build a portfolio from your work and proof of learning.','#0fbf93']];
-  return `<div id="landing"><div class="lp-hero"><nav class="lp-w lp-nav" aria-label="Main"><span class="logo" aria-hidden="true">${esc(C.appName[0])}</span><strong>${esc(C.appName)}</strong>${jump('how','How it works')}${jump('agents','Agents')}${jump('data','Your data')}<button data-a="theme" aria-label="Light or dark">${svg('theme')}</button>${go2()}</nav>
-  <div class="lp-w lp-split"><div><h1>Turn this week’s lecture into work practice</h1><p class="lp-lead">An AI agent for computer science students. It gives you realistic tasks, coaches you through them and helps you discover where you want to go.</p><div class="row">${go2('lp-big')}${btn('See how it works','jump','how','lp-big')}</div></div>
+  return `<div id="landing"><div class="lp-hero"><nav class="lp-w lp-nav" aria-label="Main"><span class="logo" aria-hidden="true">${esc(C.appName[0])}</span><strong>${esc(C.appName)}</strong>${jump('how','How it works')}${jump('agents','Agents')}${jump('community','Community')}${jump('data','Your data')}<button data-a="theme" aria-label="Light or dark">${svg('theme')}</button>${go2()}</nav>
+  <div class="lp-w lp-split"><div><h1>See what your courses can build</h1><p class="lp-lead">Connect 100 to 400 level computer science courses to real projects and careers, then build them with an AI agent and other students.</p><div class="row">${go2('lp-big')}${btn('See how it works','jump','how','lp-big')}</div></div>
   <div class="lp-demo"><header><b>How your agent team works</b>${btn('Replay','replay')}</header><div id="lp-log"></div></div></div></div>
   <main>
+  <section class="lp-w lp-sec"><h2>Connect the dots</h2><p>One project needs several courses. Here is how a campus route finder uses them.</p><div class="lp-chain">${['csc203','csc301','csc401'].map(i => window.GUIDE.courses.find(c => c.id === i)).map(c => `<div class="lp-box"><p class="muted">${c.code}, ${c.level} level</p><h3>${c.title}</h3><p>${c.use}</p></div>`).join('')}<div class="lp-box warm"><p>Together</p><h3>Campus route finder</h3><p>Find the quickest way between places on campus.</p></div></div></section>
+  <section class="lp-w lp-sec" id="community"><h2>You do not have to figure it out alone</h2><div class="grid" style="margin-top:1.4rem">${[['Project teams','Find classmates to build with.'],['Opportunities','Discover internships, SIWES placements, hackathons and events.'],['Mentors','Ask graduates and professionals for guidance.'],['Showcase','Share what you have made.']].map(([a, b]) => `<div class="lp-box"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section>
   <section class="lp-w lp-sec"><h2>Knowing the theory is only the start</h2><p>Class exercises often name the method to use. Work usually starts with a problem, and you decide which method fits.</p><div class="lp-two" style="margin-top:1.4rem"><div class="lp-box"><p class="muted">In class</p><p class="lp-quote">Apply the concept you have just been taught to a set exercise.</p></div><div class="lp-box warm"><p>In practice</p><p class="lp-quote">Understand a need, choose an approach, deliver a solution and explain your decisions.</p></div></div></section>
   <section class="lp-w lp-sec" id="how"><h2>From lecture to portfolio</h2><ol class="lp-steps">${steps.map(([h, t, c]) => `<li style="--c:${c}"><h3>${h}</h3><p>${t}</p></li>`).join('')}</ol></section>
   <section class="lp-w lp-sec" id="agents"><h2>A path that grows with you</h2><div class="lp-two" style="margin-top:1.4rem"><div class="lp-box"><h3>Guidance over time</h3><p>The agent considers your completed work and what you say you like before suggesting a direction.</p></div><div class="lp-box"><h3>Proof you can explain</h3><p>Your portfolio brings together practical work and learning, with a note on how each item was checked.</p></div></div></section>
@@ -98,8 +112,8 @@ function renderGate() {
 
 /* introduction */
 async function loadIntro(n) {
-  intro.loading = true; intro.error = ''; render();
-  try { const [o, a] = await Promise.all([API.options(), API.assessment()]); if (n !== nav) return; intro.goals = list(o.goals); intro.questions = list(a.questions); }
+  intro.loading = true; intro.error = ''; intro.studyLevel = intro.studyLevel || Eco.level(); render();
+  try { const [o, a] = await Promise.all([API.options(), API.assessment(intro.studyLevel)]); if (n !== nav) return; intro.goals = list(o.goals); intro.questions = list(a.questions); }
   catch (e) { if (n !== nav) return; intro.error = e.message; intro.loadFailed = true; intro.loading = false; return render(); }
   intro.loading = false; intro.loadFailed = false; render();
 }
@@ -111,44 +125,55 @@ function introView() {
   else if (I.loadFailed) body = state(I.error, 'reload');
   else {
     if (I.step === 1) body = `<h1>Practise your course on realistic work</h1><p class="muted">Your agent starts here. Tell it where you are now.</p><label for="name"><b>Your first name</b></label><p><input class="field" id="name" maxlength="60" autocomplete="given-name" value="${esc(I.name)}"></p>
+      <fieldset><legend>Your level</legend><div class="choices">${[100,200,300,400,500].map(l => choice('studyLevel', l, l === 500 ? 'Graduate' : `${l} level`, Number(I.studyLevel) === l)).join('')}</div></fieldset>
       <fieldset><legend>Your experience</legend><div class="choices">${['Complete beginner','Some knowledge','Taken courses'].map(v => choice('level', v, v, I.level === v)).join('')}</div></fieldset>
       <fieldset><legend>Where do you want to go?</legend><div class="choices">${[{ id:'', label:'Not sure yet' }, ...I.goals].map(g => choice('goalId', g.id, g.label, String(I.goalId) === String(g.id))).join('')}</div></fieldset>`;
     if (I.step === 2) body = `<h1>Fit practice around school</h1><label for="hours"><b>Hours you can practise each week: <output id="hv">${I.hours}</output></b></label><p><input type="range" id="hours" min="1" max="30" value="${I.hours}"></p>
-      <fieldset><legend>Are exams happening now?</legend><div class="choices">${choice('exams','no','No', !I.exams)}${choice('exams','yes','Yes, keep tasks light', I.exams)}</div></fieldset>`;
+      <fieldset><legend>Are exams happening now?</legend><div class="choices">${choice('exams','no','No', !I.exams)}${choice('exams','yes','Yes, keep tasks light', I.exams)}</div></fieldset>
+      <fieldset><legend>Which online courses suit you?</legend><div class="choices">${choice('budget','free','Free only', I.budget === 'free')}${choice('budget','any','Free and paid', I.budget === 'any')}</div></fieldset>`;
     if (I.step === 3) body = `<h1>Quick starting check</h1><p class="muted">It is fine not to know. This only picks your starting point.</p>${I.questions.map((q, i) => `<fieldset><legend>${esc(q.text)}</legend><div class="choices">${[...list(q.options), 'I don’t know yet'].map((o, j) => `<button data-a="answer" data-q="${i}" data-v="${j}" aria-pressed="${I.answers[i] === j}">${esc(o)}</button>`).join('')}</div></fieldset>`).join('')}`;
     const ready = I.step < 3 || Object.keys(I.answers).length === I.questions.length;
     body = `<div class="steps" aria-label="Step ${I.step} of ${total}">${Array.from({ length:total }, (_, i) => `<i class="${i < I.step ? 'on' : ''}"></i>`).join('')}</div>${body}
-      ${I.error ? state(I.error) : ''}<div class="row">${I.step > 1 ? btn('Back','back') : ''}${I.step < total ? btn('Continue','next','','go') : btn(I.saving ? 'Saving…' : 'Meet my agent','finish','','go', !ready || I.saving)}${btn('Skip introduction','skip','','', I.saving)}</div>`;
+      ${I.error ? state(I.error) : ''}<div class="row">${I.step > 1 ? btn('Back','back') : ''}${I.step < total ? btn('Continue','next','','go', I.step === 1 && !I.studyLevel) : btn(I.saving ? 'Saving…' : 'Meet my agent','finish','','go', !ready || I.saving)}${btn('Skip introduction','skip','','', I.saving)}</div>`;
   }
   return `<div id="intro"><div class="onboard">${btn('Back to home','home')}<br><br>${body}</div></div>`;
 }
 async function finishIntro(skipped) {
   const I = intro; I.saving = true; I.error = ''; render();
-  const data = skipped ? { skipped:true } : { skipped:false, name:I.name.trim(), level:I.level || null, goalId:I.goalId || null, hoursPerWeek:I.hours, examsNow:I.exams,
+  const data = skipped ? { skipped:true } : { skipped:false, name:I.name.trim(), level:I.level || null, studyLevel:Number(I.studyLevel) || null, goalId:I.goalId || null, hoursPerWeek:I.hours, examsNow:I.exams, budget:I.budget || null,
     answers:I.questions.map((q, i) => ({ questionId:q.id, optionIndex: I.answers[i] < list(q.options).length ? I.answers[i] : null })) };
-  try { await API.onboard(data); session = { ...session, onboarded:true }; chat = blankChat(); go('#chat'); }
+  try { if (!skipped && I.studyLevel) Eco.setLevel(I.studyLevel, true); await API.onboard(data); session = { ...session, onboarded:true }; chat = blankChat(); go('#chat'); }
   catch (e) { I.error = e.message; I.saving = false; render(); }
+}
+
+/* the starting check follows the chosen level */
+async function levelCheck() {
+  const l = intro.studyLevel;
+  try { const a = await API.assessment(l); if (l !== intro.studyLevel) return; const ids = q => q.map(x => x.id).join(), was = ids(intro.questions); intro.questions = list(a.questions);
+    if (was !== ids(intro.questions)) { intro.answers = {}; if (view === 'start') render(); } } catch {}
 }
 
 /* chat and workspace */
 function absorb(r = {}) {
+  if (r.level) Eco.setLevel(r.level, true);
   const seen = new Set(chat.messages.map(m => m.id));
   chat.messages.push(...list(r.messages).filter(m => !seen.has(m.id)));
   if (r.suggestions !== undefined) chat.suggestions = list(r.suggestions);
   if (r.task && String(r.task.id) === String(taskId)) setTask(r.task);
 }
 async function loadChat() {
-  chat.loading = true; chat.error = ''; render();
+  chat.loading = !chat.loaded; chat.error = ''; render();
   try { const r = await API.messages(); chat.messages = []; absorb(r); chat.loaded = true; }
   catch (e) { chat.error = e.message; }
   chat.loading = false; render();
 }
 async function send(text, suggestionId) {
   if (chat.sending || !text) return;
+  flushSave();
   const temp = { id:`local-${Date.now()}`, role:'student', text };
   chat.messages.push(temp); chat.sending = true; chat.error = ''; if (!suggestionId) chat.draft = ''; render();
   try {
-    const r = await API.send({ text, suggestionId: suggestionId || null, taskId: taskId || null });
+    const r = await API.send({ text, suggestionId: suggestionId || null, taskId: taskId || null, context: Eco.context() });
     if (list(r.messages).some(m => m.role === 'student')) chat.messages = chat.messages.filter(m => m !== temp);
     absorb(r); if (r.openTaskId) openTask(r.openTaskId);
   } catch (e) { chat.messages = chat.messages.filter(m => m !== temp); if (!suggestionId) chat.draft = text; chat.error = e.message; }
@@ -178,7 +203,7 @@ function flushSave() {
 }
 function note(id, text) { if (id !== taskId) return; saveNote = text; const el = $('#saved'); if (el) el.textContent = text; }
 async function taskCall(fn) {
-  if (taskBusy) return; clearTimeout(saveTimer); saveTimer = null; taskBusy = true; taskError = ''; render();
+  if (taskBusy) return; if (saveTimer) saveNote = ''; clearTimeout(saveTimer); saveTimer = null; taskBusy = true; taskError = ''; render();
   const id = taskId, was = task.status;
   try { const r = await fn(id); absorb(r); if (id === taskId && r.task?.status === 'completed' && was !== 'completed') party(); }
   catch (e) { taskError = e.message; }
@@ -202,22 +227,17 @@ function chatView() {
     + (chat.sending ? '<p class="muted small" role="status">Your agent is working…</p>' : '') + (chat.error ? state(chat.error) : '');
   return `<div id="chatview" class="${taskId ? 'working' : ''}" data-pane="${pane}"><div class="tabs">${['chat','side'].map(p => `<button data-a="pane" data-v="${p}" aria-pressed="${pane === p}">${p === 'chat' ? 'Chat' : 'Workspace'}</button>`).join('')}</div>
   <aside class="col team" aria-label="Agent team"><h3>Agent team</h3>${Object.entries(C.agents).map(([k, a]) => `<div class="agent">${av(k)}<div><b>${esc(a.name)}</b><span class="muted small">${esc(a.role)}</span></div></div>`).join('')}</aside>
-  <main class="chat"><div class="top"><h2>Your practice room</h2>${btn('Home','home','','lp-home')}</div><div id="log" role="log" aria-live="polite">${log}</div>
+  <main class="chat"><div class="top"><h2>Your practice room</h2>${C.mode === 'local' ? '<span class="small muted">Built-in preview agent</span>' : ''}${btn('Home','home','','lp-home')}</div><div id="log" role="log" aria-live="polite">${log}</div>
   <div class="chips">${chat.sending ? '' : chat.suggestions.map((s, i) => btn(esc(s.label),'suggest', i)).join('')}</div>
   <form id="form"><input id="say" autocomplete="off" aria-label="Message your agent" placeholder="Type a message to your agent" value="${esc(chat.draft)}"><button class="go" ${chat.sending || !chat.loaded ? 'disabled' : ''}>Send</button></form></main>
   <aside class="col side">${workspace()}</aside></div>`;
 }
 
 /* data pages */
-function studies(d) {
-  const t = list(d.topics);
-  return `<h1>Your studies</h1><p class="muted">Tell your agent what was taught and turn it into practice.</p>${t.length ? `<div class="grid">${t.map(x => `<div class="card"><h2>${esc(x.title)}</h2><p class="muted">${esc(x.course)}</p><p>${list(x.skills).map(esc).join(', ')}</p><p class="small muted">${esc(x.status)}</p>${btn('Practise this','practise', x.id, 'go', page.busy)}</div>`).join('')}</div>` : state('No topics yet. Add your first one below.')}
-  <div class="card"><label for="notes"><b>Add a topic or lecture notes</b></label><p><textarea id="notes" class="field" rows="5" style="width:100%" placeholder="Describe what was covered in class">${esc(notes)}</textarea></p>${page.actionError ? state(page.actionError) : ''}${btn(page.busy ? 'Sending…' : 'Send to my agent','addtopic','','go', page.busy)}</div>`;
-}
 function learn(d) {
   if (arg && proof) return proofView();
-  const c = list(d.courses);
-  return `<h1>Learn, then prove it</h1><p class="muted">Study a recommended course, answer questions and add your proof.</p>${c.length ? `<div class="grid">${c.map(x => `<div class="card"><h3>${esc(x.title)}</h3><p class="muted">${[x.topic, x.provider, x.duration, x.cost].filter(Boolean).map(esc).join(', ')}</p>${x.proven ? '<p style="color:var(--ok)"><b>In your portfolio</b></p>' : ''}<div class="row">${link(x.url, 'Open course')}${x.proven ? '' : btn('Prove what I learned','prove', x.id, 'go')}</div></div>`).join('')}</div>` : state('No course recommendations yet. Your agent adds them as you practise.')}`;
+  const all = list(d.courses), c = all.filter(x => d.budget === 'any' || !/paid/i.test(x.cost || ''));
+  return `<h1>Learn, then prove it</h1><p class="muted">Study a course, answer questions and add your proof.</p><div class="choices" role="group" aria-label="Which courses to show">${[['free','Free only'],['any','Free and paid']].map(([v, l]) => `<button data-a="lbudget" data-v="${v}" aria-pressed="${(d.budget === 'any' ? 'any' : 'free') === v}">${l}</button>`).join('')}</div>${page.actionError ? state(page.actionError) : ''}${c.length ? `<div class="grid">${c.map(x => `<div class="card"><h3>${esc(x.title)}</h3><p class="muted">${[x.topic, x.provider, x.duration, x.cost].filter(Boolean).map(esc).join(', ')}</p>${x.proven ? '<p style="color:var(--ok)"><b>In your portfolio</b></p>' : ''}<div class="row">${link(x.url, 'Open course')}${x.proven ? '' : btn('Prove what I learned','prove', x.id, 'go')}</div></div>`).join('')}</div>` : state('No course recommendations yet. Add your courses or take a check.')}`;
 }
 function proofView() {
   const p = proof, res = Object.fromEntries(list(p.result?.results).map(r => [r.questionId, r]));
@@ -248,12 +268,16 @@ function render() {
   const root = $('#root');
   if (!view) { root.innerHTML = landing(); play(); return; }
   if (view === 'start') { root.innerHTML = introView(); return; }
-  if (!session) return renderGate();
+  if (!session && !OPEN.includes(view)) return renderGate();
   const keep = document.activeElement, keepId = keep?.id, a = keep?.dataset?.a, v = keep?.dataset?.v, q = keep?.dataset?.q, sel = keep?.selectionStart;
   const scroll = [$('#page'), $('.side')].map(e => e?.scrollTop || 0);
-  const pages = { studies, learn, portfolio, path, memory };
-  root.innerHTML = `<div class="app"><nav class="rail" aria-label="App"><button class="logo" data-a="home" aria-label="Home">${esc(C.appName[0])}</button>${Object.entries(VIEWS).map(([k, n]) => `<button data-a="view" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${svg(k)}${n}</button>`).join('')}<button class="end" data-a="theme">${svg('theme')}Theme</button></nav>
-  ${view === 'chat' ? chatView() : `<main class="page" id="page"><div>${page.loading ? state('Loading…') : page.error ? state(page.error, 'retrypage') : page.data ? pages[view](page.data) : ''}</div></main>`}</div>`;
+  const pages = { learn, portfolio, path, memory };
+  const group = GROUPS.find(g => g[2].includes(view));
+  const sub = `<div class="subnav">${group[2].length > 1 ? group[2].filter(k => !['check','material'].includes(k)).map(k => `<button data-a="view" data-v="${k}" ${(view === k || (k === 'studies' && ['check','material'].includes(view))) ? 'aria-current="page"' : ''}>${VIEWS[k]}</button>`).join('') : ''}<button class="lp-home" data-a="home">Home</button></div>`;
+  const body = OPEN.includes(view) ? open(view).render(view, arg) : page.loading ? state('Loading…') : page.error ? state(page.error, 'retrypage') : page.data ? pages[view](page.data) : '';
+  root.innerHTML = `<div class="app"><nav class="rail" aria-label="App"><button class="logo" data-a="home" aria-label="Home">${esc(C.appName[0])}</button>${GROUPS.map(([k, n, members, i]) => `<button data-a="view" data-v="${k}" ${members.includes(view) ? 'aria-current="page"' : ''}>${svg(i === 'path' ? 'path' : i)}${n}</button>`).join('')}<button class="end" data-a="theme">${svg('theme')}Theme</button></nav>
+  ${view === 'chat' ? chatView() : `<main class="page" id="page"><div>${sub}${body}</div></main>`}</div>`;
+  Eco.draw();
   const log = $('#log'); if (log) log.scrollTop = log.scrollHeight;
   [$('#page'), $('.side')].forEach((e, i) => { if (e) e.scrollTop = scroll[i]; });
   const again = keepId ? document.getElementById(keepId) : a ? $(`[data-a="${a}"][data-v="${CSS.escape(v || '')}"]${q ? `[data-q="${q}"]` : ''}`) : null;
@@ -266,7 +290,7 @@ function party() {
 /* runs a change on a data page, then reloads it */
 async function pageAction(fn, reload = true) {
   if (page.busy) return; const n = nav; page.busy = true; page.actionError = ''; render();
-  try { await fn(); if (n !== nav) return; if (reload) page.data = await ({ studies:API.topics, memory:API.memory }[view])(); }
+  try { await fn(); if (n !== nav) return; if (reload) page.data = await ({ learn:API.courses, memory:API.memory }[view])(); }
   catch (e) { if (n !== nav) return; page.actionError = e.message; }
   if (n !== nav) return; page.busy = false; render();
 }
@@ -292,22 +316,23 @@ async function exportFolio() {
 }
 
 const ACT = {
-  home: () => go('#'), open: () => go('#chat'), view: v => go('#' + v),
+  ...Eco.actions, ...Study.actions,
+  home: () => go('#'), open: () => go('#map'), view: v => go('#' + v),
   jump: v => document.getElementById(v)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }),
   theme: () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; store.set(r.dataset.theme); },
   reload: () => route(), replay: () => play(),
-  set: (v, d) => { intro[d.f] = d.f === 'exams' ? v === 'yes' : v; render(); $(`[data-f="${d.f}"][data-v="${CSS.escape(v)}"]`)?.focus(); },
+  set: (v, d) => { intro[d.f] = d.f === 'exams' ? v === 'yes' : d.f === 'studyLevel' ? Number(v) : v; render(); $(`[data-f="${d.f}"][data-v="${CSS.escape(v)}"]`)?.focus(); if (d.f === 'studyLevel') levelCheck(); },
   answer: (v, d) => { intro.answers[d.q] = +v; const top = $('#intro').scrollTop; render(); $('#intro').scrollTop = top; $(`[data-q="${d.q}"][data-v="${v}"]`)?.focus({ preventScroll:true }); },
   next: () => { intro.step++; render(); }, back: () => { intro.step--; render(); },
   finish: () => finishIntro(false), skip: () => finishIntro(true),
-  pane: v => { pane = v; render(); }, suggest: v => { const s = chat.suggestions[v]; if (!s) return; if (VIEWS[s.view]) return go('#' + s.view); send(s.label, s.id); },
+  pane: v => { pane = v; render(); }, suggest: v => { const s = chat.suggestions[v]; if (!s) return; if (VIEWS[String(s.view || '').split('/')[0]]) return go('#' + s.view); send(s.label, s.id); },
   task: v => openTask(v), close: () => { flushSave(); taskId = ''; task = null; pane = 'chat'; render(); },
   retrychat: () => loadChat(), retrytask: () => loadTask(), retrypage: () => loadPage(),
   check: () => taskCall(id => API.checkWork(id, work)),
   hint: () => taskCall(async id => { await API.saveWork(id, work); return API.hint(id); }),
-  explain: () => { if (!explanation.trim()) { taskError = 'Write your explanation first.'; return render(); } taskCall(id => API.explain(id, explanation.trim())); },
+  explain: () => { if (!explanation.trim()) { taskError = 'Write your explanation first.'; return render(); } taskCall(async id => { await API.saveWork(id, work); return API.explain(id, explanation.trim()); }); },
   practise: v => pageAction(async () => { const r = await API.startTask(v); if (!chat.loaded) chat.messages = []; absorb(r); chat.loaded = false; if (r.taskId) openTask(r.taskId); else go('#chat'); }, false),
-  addtopic: () => { if (!notes.trim()) { page.actionError = 'Add a topic or notes first.'; return render(); } pageAction(async () => { absorb(await API.addTopic(notes.trim())); notes = ''; chat.loaded = false; }); },
+  lbudget: v => pageAction(() => API.setBudget(v)),
   prove: v => go('#learn/' + encodeURIComponent(v)), allcourses: () => go('#learn'),
   quiz: (v, d) => { proof.answers[d.q] = +v; proof.result = null; proof.error = ''; render(); }, submit: () => submitProof(),
   export: () => pageAction(exportFolio, false),
@@ -321,7 +346,6 @@ document.addEventListener('input', e => {
   if (id === 'name') intro.name = value;
   if (id === 'hours') { intro.hours = +value; $('#hv').textContent = value; }
   if (id === 'say') chat.draft = value;
-  if (id === 'notes') notes = value;
   if (id === 'why') explanation = value;
   if (id === 'pnote') proof.note = value;
   if (id === 'plink') proof.link = value.trim();

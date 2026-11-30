@@ -1,5 +1,7 @@
 window.CONFIG = {
   appName: 'Practice Desk',
+  /* 'api' uses your backend. 'local' uses the built-in preview agent in local.js. */
+  mode: 'api',
   apiBase: '/api',
   timeoutMs: 60000,
   /* Return a bearer token if you use token sign-in. Cookie sign-in works without this. */
