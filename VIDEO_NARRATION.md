@@ -6,7 +6,7 @@ let a line run into the next screen if you need to.
 
 | Time | Screen | Say |
 |---|---|---|
-| 0:00–0:07 | landing: hero | In Nigeria, and across much of Africa, many computer science students are taught the practical without ever running it. You copy the code, you pass the exam, and you still cannot build the thing. |
+| 0:00–0:07 | landing: hero | In Nigeria, and across much of Africa, many computer science students are taught the theory without the practice. You can define every concept and pass the exam, but you have never built the thing, and no one shows you how the courses connect. |
 | 0:07–0:17 | landing: connect the dots | I study computer science from 100 to 400 level. Programming, databases, networks, algorithms, and every course feels like a separate island. The exam ends, but the gap stays. That is why I built Practice Desk. |
 | 0:17–0:24 | onboarding: step 1 | It starts with your level, your experience and where you want to go. |
 | 0:24–0:30 | onboarding: step 2 | It fits practice around school: your hours, your exams, free courses by default. |
