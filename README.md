@@ -27,6 +27,10 @@ Without Firebase settings, the app runs on its built-in rules.
 Student data is stored in the browser. The cloud brain receives the question and related course details.
 The "This device only" setting sends nothing to an AI service. Review Google's terms for the Gemini API plan in use.
 
+Note: `config.js` contains the Firebase Web API key. It is public by design in Firebase web apps and is not a
+secret; access to Firebase services is controlled by App Check and Firebase security rules. The repo holds no
+service accounts, tokens or other credentials.
+
 ## Limits
 AI answers and questions can be wrong and are labelled by source. Community posts stay on one device.
 Preview check answers are visible in browser code.
