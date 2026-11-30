@@ -78,9 +78,9 @@ Worker, Chrome DevTools Protocol (for the demo recording), ffmpeg.
 
 ## Try it out
 
-- Live demo: https://dannyj22.github.io/proven/ (GitHub Pages)
+- Live demo: https://dannyj22.github.io/practice-desk/ (GitHub Pages)
 - Video: TO FILL (YouTube, public, under 3:00)
-- Repository: https://github.com/dannyj22/proven (Apache 2.0)
+- Repository: https://github.com/dannyj22/practice-desk (Apache 2.0)
 
 ## Notes for the submitter
 

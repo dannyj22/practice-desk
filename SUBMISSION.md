@@ -52,6 +52,6 @@ screen; it does not claim on-device answers on that machine.
 
 ## Links
 
-- Repository: https://github.com/dannyj22/proven
-- Hosted demo: https://dannyj22.github.io/proven/
+- Repository: https://github.com/dannyj22/practice-desk
+- Hosted demo: https://dannyj22.github.io/practice-desk/
 - Video: (add YouTube URL after upload)
