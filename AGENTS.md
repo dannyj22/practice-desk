@@ -15,9 +15,11 @@
 10. Check understanding before recommending a course. A check is a snapshot, not a grade, and gaps are never blamed on the student.
 11. Respect the free or paid choice. Show free options until the student chooses otherwise.
 12. Let students upload or describe their own course. Do not force it to match a guide course, and say what could not be read or tested.
+13. Core features must work without internet. Route small jobs to the local brain and larger jobs to the cloud brain.
+14. Label AI answers by source, say they can be wrong, and never send data to the cloud in "This device only" mode.
 
 ## Code
-13. Escape every value from users or the backend; allow only http and https links.
-14. A new feature needs: a call in `client.js`, the same behaviour in `local.js` (preview), an entry in `API.md`, and a test on phone and desktop widths.
-15. `local.js` stores only what the student does. Do not seed it. Production uses `mode: 'api'` in `config.js`.
-16. Make targeted changes and keep the existing design tokens in `styles.css`.
+15. Escape every value from users or the backend; allow only http and https links.
+16. A new feature needs: a call in `client.js`, the same behaviour in `local.js` (preview), an entry in `API.md`, and a test on phone and desktop widths.
+17. `local.js` stores only what the student does. Do not seed it. Production uses `mode: 'api'` in `config.js`.
+18. Make targeted changes and keep the existing design tokens in `styles.css`.

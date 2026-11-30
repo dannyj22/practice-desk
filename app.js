@@ -16,8 +16,15 @@ const ICON = { chat:'M4 5h16v11H9l-5 4z', studies:'M4 4h6a2 2 0 012 2v14a3 3 0 0
   learn:'M12 3a9 9 0 100 18 9 9 0 000-18zM10 8l6 4-6 4z', portfolio:'M3 8h18v12H3zM9 8V4h6v4M3 13h18', path:'M12 3a9 9 0 100 18 9 9 0 000-18zM16 8l-2 6-6 2 2-6z',
   memory:'M12 4a4 4 0 00-4 4 4 4 0 000 8 4 4 0 008 0 4 4 0 000-8 4 4 0 00-4-4zM12 4v16', theme:'M20 14A8 8 0 0110 4a8 8 0 1010 10z' };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICON[k]}"/></svg>`;
-const VIEWS = { map:'Course map', studies:'My courses', check:'Check', material:'Material', build:'Projects', learn:'Learn', chat:'Agent', community:'Community', portfolio:'Portfolio', path:'Path', memory:'Memory' };
-const GROUPS = [['map','Map',['map','studies','check','material'],'path'], ['build','Build',['build','learn'],'portfolio'], ['chat','Agent',['chat'],'chat'], ['community','Community',['community'],'community'], ['portfolio','Me',['portfolio','path','memory'],'me']];
+const VIEWS = { home:'Home', map:'Choose courses', studies:'Test knowledge', check:'Check', material:'Material', build:'Build', learn:'Online courses', chat:'Agent', community:'Community', portfolio:'Portfolio', path:'My direction', memory:'What agent remembers', brain:'Agent brain' };
+/* one line under the tabs that says what each screen is for */
+const TIP = { map:'Step 1: tick the courses you take, or add your own. Then see what they help you build.', studies:'Step 2: test a course to find weak topics and get course suggestions.',
+  check:'Answer honestly. The result decides what your agent suggests.', material:'Give your agent your notes or a description so it understands your course.', learn:'Study a course, then prove it to add it to your portfolio.',
+  build:'Choose a project that joins your courses and tick off each step.', community:'Share your work or look for a team.', portfolio:'Everything you have done, with a note on how it was checked.',
+  path:'A suggestion that grows as you complete work. It is never final.', memory:'See, pause or delete what your agent remembers.' };
+const GROUPS = [['home','Home',['home'],'home'], ['map','Courses',['map','studies','check','material'],'studies'], ['chat','Agent',['chat'],'chat'], ['build','Projects',['build','learn','community'],'portfolio'], ['portfolio','Progress',['portfolio','path','memory','brain'],'path']];
+ICON.home = 'M3 11l9-7 9 7M6 10v10h12V10';
+ICON.guide = 'M12 3a9 9 0 100 18 9 9 0 000-18zM9.5 9a2.5 2.5 0 115 .5c0 2-2.5 2-2.5 4M12 17v.5';
 ICON.community = 'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21v-2a5 5 0 015-5h4a5 5 0 015 5v2M16 3a4 4 0 010 8M22 21v-2a5 5 0 00-4-5';
 ICON.me = 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 21a8 8 0 0116 0';
 const OPEN = ['map','studies','check','material','build','community'];
@@ -28,6 +35,8 @@ const Study = window.Study({ esc, link, state, eco:Eco, render: () => render(), 
   confirm: k => { if (armed === k) { armed = ''; return true; } armed = k; render(); setTimeout(() => { if (armed === k) { armed = ''; render(); } }, 3000); return false; },
   reply: r => { if (chat.loaded) absorb(r); }, message: () => page.actionError, top: () => { const p = $('#page'); if (p) p.scrollTop = 0; } });
 const open = v => Study.views.includes(v) ? Study : Eco;
+const Home = window.Home({ esc, state, eco:Eco, render: () => render(), view: () => view, message: () => page.actionError,
+  ask: text => { chat.draft = text; pane = 'chat'; go('#chat'); } });
 
 const blankIntro = () => ({ step:1, name:'', level:'', studyLevel:0, goalId:'', hours:6, budget:'', exams:false, answers:{}, goals:[], questions:[], loading:true, error:'', saving:false });
 const blankChat = () => ({ messages:[], suggestions:[], loaded:false, loading:false, sending:false, error:'', draft:'' });
@@ -53,7 +62,8 @@ async function route() {
     catch (e) { if (n === nav) { page = { loading:false, error:e.message }; renderGate(); } return; }
   }
   if (!session.onboarded && v !== 'start') return go('#start');
-  if (v === 'start') { if (session.onboarded) return go('#chat'); render(); return loadIntro(n); }
+  if (v === 'start') { if (session.onboarded) return go('#home'); render(); return loadIntro(n); }
+  if (Home.views.includes(v)) { page = { data:null, loading:false, error:'', busy:false }; proof = null; render(); return Home.enter(v); }
   page = { data:null, loading: v !== 'chat', error:'', busy:false }; proof = null;
   render();
   if (v === 'chat') { if (!chat.sending) loadChat(); if (taskId && !task) loadTask(); return; }
@@ -90,7 +100,7 @@ async function play() {
   if (still) log.scrollTop = 0;
 }
 function landing() {
-  const go2 = (c = '') => btn('Map my courses', 'open', '', 'lp-cta ' + c);
+  const go2 = (c = '') => btn('Get started', 'open', '', 'lp-cta ' + c);
   const jump = (id, t) => btn(t, 'jump', id, 'lp-links');
   const steps = [['Share','Tell the agent what you studied and what you want to try.','#ffc53d'],['Practise','Solve a task framed as a request from a client.','#ff8a65'],['Improve','Get feedback and hints, then try again.','#ff5c7a'],['Learn','Study a recommended course and answer questions on it.','#8a3ff0'],['Show','Build a portfolio from your work and proof of learning.','#0fbf93']];
   return `<div id="landing"><div class="lp-hero"><nav class="lp-w lp-nav" aria-label="Main"><span class="logo" aria-hidden="true">${esc(C.appName[0])}</span><strong>${esc(C.appName)}</strong>${jump('how','How it works')}${jump('agents','Agents')}${jump('community','Community')}${jump('data','Your data')}<button data-a="theme" aria-label="Light or dark">${svg('theme')}</button>${go2()}</nav>
@@ -142,7 +152,7 @@ async function finishIntro(skipped) {
   const I = intro; I.saving = true; I.error = ''; render();
   const data = skipped ? { skipped:true } : { skipped:false, name:I.name.trim(), level:I.level || null, studyLevel:Number(I.studyLevel) || null, goalId:I.goalId || null, hoursPerWeek:I.hours, examsNow:I.exams, budget:I.budget || null,
     answers:I.questions.map((q, i) => ({ questionId:q.id, optionIndex: I.answers[i] < list(q.options).length ? I.answers[i] : null })) };
-  try { if (!skipped && I.studyLevel) Eco.setLevel(I.studyLevel, true); await API.onboard(data); session = { ...session, onboarded:true }; chat = blankChat(); go('#chat'); }
+  try { if (!skipped && I.studyLevel) Eco.setLevel(I.studyLevel, true); await API.onboard(data); session = { ...session, onboarded:true }; chat = blankChat(); go('#home'); }
   catch (e) { I.error = e.message; I.saving = false; render(); }
 }
 
@@ -182,9 +192,9 @@ async function send(text, suggestionId) {
 function message(m) {
   if (m.role === 'student') return `<div class="msg me"><div class="body"><div class="bubble"><p>${esc(m.text)}</p></div></div></div>`;
   const plan = list(m.plan).length ? `<ol class="plan">${m.plan.map(p => `<li class="${p.status === 'done' ? 'done' : p.status === 'active' ? 'on' : ''}">${esc(p.label)}</li>`).join('')}</ol>` : '';
-  const res = list(m.resources).map(r => `<div class="course">${link(r.url, r.title)}<span class="small muted">${esc(r.provider)}</span>${r.courseId ? btn('I studied this, test me','prove', r.courseId) : ''}</div>`).join('');
+  const res = list(m.resources).map(r => `<div class="course">${link(r.url, r.title)}<span class="small muted">${esc(r.provider)}</span>${r.courseId ? btn('Prove I learned this','prove', r.courseId) : ''}</div>`).join('');
   const open = m.taskId ? `<div class="row">${btn('Open workspace','task', m.taskId, 'go')}</div>` : '';
-  return `<div class="msg">${av(m.agent)}<div class="body"><span class="who">${esc(agent(m.agent).name)}</span><div class="bubble">${m.text ? `<p>${esc(m.text)}</p>` : ''}${plan}${res}${open}</div>${m.reason ? `<details><summary>Why this?</summary><span class="small muted">${esc(m.reason)}</span></details>` : ''}</div></div>${m.memoryNote ? `<div class="memo">Memory updated: ${esc(m.memoryNote)}</div>` : ''}`;
+  return `<div class="msg">${av(m.agent)}<div class="body"><span class="who">${esc(agent(m.agent).name)}${Home.source(m.source) ? ` <span class="src ${esc(m.source)}">${Home.source(m.source)}</span>` : ''}</span><div class="bubble">${m.text ? `<p>${esc(m.text)}</p>` : ''}${plan}${res}${open}</div>${m.reason ? `<details><summary>Why this?</summary><span class="small muted">${esc(m.reason)}</span></details>` : ''}</div></div>${m.memoryNote ? `<div class="memo">Memory updated: ${esc(m.memoryNote)}</div>` : ''}`;
 }
 function setTask(t) {
   const fresh = !task || task.id !== t.id; task = t;
@@ -226,8 +236,8 @@ function chatView() {
     : (chat.messages.length ? chat.messages.map(message).join('') : state('Tell your agent what you studied this week.'))
     + (chat.sending ? '<p class="muted small" role="status">Your agent is working…</p>' : '') + (chat.error ? state(chat.error) : '');
   return `<div id="chatview" class="${taskId ? 'working' : ''}" data-pane="${pane}"><div class="tabs">${['chat','side'].map(p => `<button data-a="pane" data-v="${p}" aria-pressed="${pane === p}">${p === 'chat' ? 'Chat' : 'Workspace'}</button>`).join('')}</div>
-  <aside class="col team" aria-label="Agent team"><h3>Agent team</h3>${Object.entries(C.agents).map(([k, a]) => `<div class="agent">${av(k)}<div><b>${esc(a.name)}</b><span class="muted small">${esc(a.role)}</span></div></div>`).join('')}</aside>
-  <main class="chat"><div class="top"><h2>Your practice room</h2>${C.mode === 'local' ? '<span class="small muted">Built-in preview agent</span>' : ''}${btn('Home','home','','lp-home')}</div><div id="log" role="log" aria-live="polite">${log}</div>
+  <aside class="col team" aria-label="Agent team"><h3>Who is helping</h3>${Object.entries(C.agents).map(([k, a]) => `<div class="agent">${av(k)}<div><b>${esc(a.name)}</b><span class="muted small">${esc(a.role)}</span></div></div>`).join('')}</aside>
+  <main class="chat"><div class="top"><h2>Your practice room</h2>${C.mode === 'local' ? btn('Agent brain','view','brain') : ''}</div><div id="log" role="log" aria-live="polite">${log}</div>
   <div class="chips">${chat.sending ? '' : chat.suggestions.map((s, i) => btn(esc(s.label),'suggest', i)).join('')}</div>
   <form id="form"><input id="say" autocomplete="off" aria-label="Message your agent" placeholder="Type a message to your agent" value="${esc(chat.draft)}"><button class="go" ${chat.sending || !chat.loaded ? 'disabled' : ''}>Send</button></form></main>
   <aside class="col side">${workspace()}</aside></div>`;
@@ -273,10 +283,11 @@ function render() {
   const scroll = [$('#page'), $('.side')].map(e => e?.scrollTop || 0);
   const pages = { learn, portfolio, path, memory };
   const group = GROUPS.find(g => g[2].includes(view));
-  const sub = `<div class="subnav">${group[2].length > 1 ? group[2].filter(k => !['check','material'].includes(k)).map(k => `<button data-a="view" data-v="${k}" ${(view === k || (k === 'studies' && ['check','material'].includes(view))) ? 'aria-current="page"' : ''}>${VIEWS[k]}</button>`).join('') : ''}<button class="lp-home" data-a="home">Home</button></div>`;
-  const body = OPEN.includes(view) ? open(view).render(view, arg) : page.loading ? state('Loading…') : page.error ? state(page.error, 'retrypage') : page.data ? pages[view](page.data) : '';
-  root.innerHTML = `<div class="app"><nav class="rail" aria-label="App"><button class="logo" data-a="home" aria-label="Home">${esc(C.appName[0])}</button>${GROUPS.map(([k, n, members, i]) => `<button data-a="view" data-v="${k}" ${members.includes(view) ? 'aria-current="page"' : ''}>${svg(i === 'path' ? 'path' : i)}${n}</button>`).join('')}<button class="end" data-a="theme">${svg('theme')}Theme</button></nav>
+  const sub = `<div class="subnav">${group[2].length > 1 ? group[2].filter(k => !['check','material'].includes(k)).map(k => `<button data-a="view" data-v="${k}" ${(view === k || (k === 'studies' && ['check','material'].includes(view))) ? 'aria-current="page"' : ''}>${VIEWS[k]}</button>`).join('') : ''}</div>${TIP[view] ? `<p class="tip">${TIP[view]}</p>` : ''}`;
+  const body = Home.views.includes(view) ? Home.render(view) : OPEN.includes(view) ? open(view).render(view, arg) : page.loading ? state('Loading…') : page.error ? state(page.error, 'retrypage') : page.data ? pages[view](page.data) : '';
+  root.innerHTML = `<div class="app"><nav class="rail" aria-label="App"><button class="logo" data-a="home" aria-label="About this app">${esc(C.appName[0])}</button>${GROUPS.map(([k, n, members, i]) => `<button data-a="view" data-v="${k}" ${members.includes(view) ? 'aria-current="page"' : ''} ${members.includes(Home.glow()) ? 'class="glow"' : ''}>${svg(i === 'path' ? 'path' : i)}${n}</button>`).join('')}<button class="end" data-a="tstart">${svg('guide')}Guide</button><button data-a="theme">${svg('theme')}Theme</button></nav>
   ${view === 'chat' ? chatView() : `<main class="page" id="page"><div>${sub}${body}</div></main>`}</div>`;
+  root.insertAdjacentHTML('beforeend', Home.tour());
   Eco.draw();
   const log = $('#log'); if (log) log.scrollTop = log.scrollHeight;
   [$('#page'), $('.side')].forEach((e, i) => { if (e) e.scrollTop = scroll[i]; });
@@ -316,8 +327,8 @@ async function exportFolio() {
 }
 
 const ACT = {
-  ...Eco.actions, ...Study.actions,
-  home: () => go('#'), open: () => go('#map'), view: v => go('#' + v),
+  ...Eco.actions, ...Study.actions, ...Home.actions,
+  home: () => go('#'), open: () => go('#home'), view: v => go('#' + v),
   jump: v => document.getElementById(v)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }),
   theme: () => { const r = document.documentElement; r.dataset.theme = r.dataset.theme === 'dark' ? 'light' : 'dark'; store.set(r.dataset.theme); },
   reload: () => route(), replay: () => play(),

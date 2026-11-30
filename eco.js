@@ -1,7 +1,7 @@
 /* Course map, build lab and community. */
 window.Eco = (h => {
   const G = window.GUIDE, KEY = 'pd-map-v1';
-  const blank = () => ({ updatedAt:0, level:0, courses:{}, custom:[], material:{}, builds:{} });
+  const blank = () => ({ updatedAt:0, level:0, courses:{}, custom:[], material:{}, ai:{}, builds:{} });
   /* older saves named one similar course instead of listing topics */
   const clean = d => { const m = { ...blank(), ...(d && typeof d === 'object' ? d : {}) }; m.custom = (m.custom || []).map((c, i) => c.id ? c : { id:`u${i + 1}`, title:c.title, code:'', status:c.status, links:c.like ? [c.like] : [], topics:[], headings:[], source:'' }); return m; };
   let map = blank();
@@ -67,7 +67,7 @@ window.Eco = (h => {
     <p><button data-a="eall" data-v="${level}">${current ? `Add all ${level} level courses as taking now` : `Mark all ${level} level courses completed`}</button></p>
     <div class="picks">${G.courses.filter(c => c.level === level).map(c => `<button class="pick ${map.courses[c.id] || ''}" data-a="ecourse" data-v="${c.id}"><span>${e(c.code)}</span><b>${e(c.title)}</b><em>${map.courses[c.id] === 'taking' ? 'Taking now' : map.courses[c.id] === 'done' ? 'Completed' : 'Add'}</em></button>`).join('')}</div>
     <div class="own"><p><b>Taking a course that is not here, or taught differently?</b> Upload its material or describe it, and your agent works out what it covers.</p><button data-a="view" data-v="material/new">Add my own course</button>
-      ${map.custom.map(c => `<div class="row"><span><b>${e(c.title)}</b> <span class="muted small">${e(c.source || 'No material yet')}</span></span><button data-a="view" data-v="check/${e(c.id)}">Check me</button><button data-a="view" data-v="material/${e(c.id)}">Update material</button><button data-a="ermcourse" data-v="${e(c.id)}">${h.armed() === 'rm' + c.id ? 'Press again to remove' : 'Remove'}</button></div>`).join('')}</div>
+      ${map.custom.map(c => `<div class="row"><span><b>${e(c.title)}</b> <span class="muted small">${e(c.source || 'No material yet')}</span></span><button data-a="view" data-v="check/${e(c.id)}">Test my knowledge</button><button data-a="view" data-v="material/${e(c.id)}">Update material</button><button data-a="ermcourse" data-v="${e(c.id)}">${h.armed() === 'rm' + c.id ? 'Press again to remove' : 'Remove'}</button></div>`).join('')}</div>
     <p class="small muted" id="mapnote" role="status">${e(saveNote)}</p></section>`;
   }
   function ahead() {
@@ -95,7 +95,7 @@ window.Eco = (h => {
     const node_ = kind === 'course' && mine().find(c => c.key === id);
     if (node_) {
       const c = course(id), ps = G.projects.filter(p => needs(p).some(x => node_.covers.includes(x)));
-      body = `<h3>${e(node_.code)} ${e(node_.title)}</h3><p>${c ? e(c.use) : node_.covers.length ? `Its material connects to ${node_.covers.map(x => e(course(x)?.title)).join(', ')}.` : 'No connection found yet. Add or update its material.'}</p>${ps.length ? `<p><b>Where you would use it</b></p>${ps.map(p => `<div class="use">${open(p)}<span>${p.steps.filter(s => node_.covers.includes(s.course)).map(s => e(s.text)).join('. ')}</span></div>`).join('')}` : '<p class="muted">No guide project uses this course yet. Ask your agent for an idea.</p>'}<p><button data-a="view" data-v="check/${e(id)}">Check what I know</button></p>`;
+      body = `<h3>${e(node_.code)} ${e(node_.title)}</h3><p>${c ? e(c.use) : node_.covers.length ? `Its material connects to ${node_.covers.map(x => e(course(x)?.title)).join(', ')}.` : 'No connection found yet. Add or update its material.'}</p>${ps.length ? `<p><b>Where you would use it</b></p>${ps.map(p => `<div class="use">${open(p)}<span>${p.steps.filter(s => node_.covers.includes(s.course)).map(s => e(s.text)).join('. ')}</span></div>`).join('')}` : '<p class="muted">No guide project uses this course yet. Ask your agent for an idea.</p>'}<p><button data-a="view" data-v="check/${e(id)}">Test my knowledge</button></p>`;
     } else if (kind === 'project') {
       const p = G.projects.find(x => x.id === id); if (p) body = `<h3>${e(p.title)}</h3><p>${e(p.problem)}</p><ul class="checks">${needs(p).map(tag).join('')}</ul><button class="go" data-a="ebuild" data-v="${p.id}">See the build plan</button>`;
     } else if (kind === 'career') {
@@ -108,7 +108,7 @@ window.Eco = (h => {
     const now = mine().filter(n => n.custom ? n.custom.status === 'taking' : own(n.key) === 'taking'); if (!now.length) return '';
     const e = E();
     return `<section><h2>This semester, put it to work</h2><div class="grid">${now.map(n => { const uses = [...projectsFor(), ...G.projects].filter(x => needs(x).some(c => n.covers.includes(c))), p = uses.find(reachable) || uses[0]; const step = p?.steps.find(s => n.covers.includes(s.course)), c = course(n.key);
-      return `<div class="card"><p class="small muted">${e(n.code)} ${e(n.title)}</p>${c ? `<p>${e(c.use)}</p>` : ''}${p ? `<p><b>Try this:</b> ${e(step.text)} for a ${e(p.title.toLowerCase())}.</p>` : ''}<div class="row"><button data-a="view" data-v="check/${e(n.key)}">Check what I know</button>${p ? `<button data-a="ebuild" data-v="${p.id}">Open build plan</button>` : ''}</div></div>`; }).join('')}</div></section>`;
+      return `<div class="card"><p class="small muted">${e(n.code)} ${e(n.title)}</p>${c ? `<p>${e(c.use)}</p>` : ''}${p ? `<p><b>Try this:</b> ${e(step.text)} for a ${e(p.title.toLowerCase())}.</p>` : ''}<div class="row"><button data-a="view" data-v="check/${e(n.key)}">Test my knowledge</button>${p ? `<button data-a="ebuild" data-v="${p.id}">Open build plan</button>` : ''}</div></div>`; }).join('')}</div></section>`;
   }
   const mapView = () => !map.level
     ? `<h1>See the bigger picture</h1><section class="card"><h2>What level are you in?</h2><p class="muted">You will only see the courses you have reached. The rest unfolds as you move up.</p>${levelButtons()}</section>`
@@ -212,7 +212,8 @@ window.Eco = (h => {
       const data = { title:f.title.trim(), description:f.description.trim(), ...(tab === 'teams' ? { roles:f.roles.split(',').map(r => r.trim()).filter(Boolean) } : { url:f.url.trim() }) };
       act(() => window.API.postCommunity(tab, data), () => { com.form = { title:'', description:'', roles:'', url:'' }; load(tab).then(() => { com.note = 'Posted.'; h.render(); }); }); }
   };
-  function removeCourse(id) { map.custom = map.custom.filter(c => c.id !== id); focus = ''; save(); }
+  function setAi(key, ai) { map.ai = { ...map.ai, [key]:ai }; save(); }
+  function removeCourse(id) { map.custom = map.custom.filter(c => c.id !== id); if (map.ai) delete map.ai[id]; focus = ''; save(); }
   /* stores what was found in uploaded or described material; returns the course key */
   function saveMaterial(key, m) {
     const found = { topics:m.topics, headings:m.headings, source:m.source };
@@ -226,7 +227,7 @@ window.Eco = (h => {
   }
   const flush = () => { clearTimeout(timer); return window.API.saveMap(map).catch(() => {}); };
   return {
-    actions, draw, setLevel, saveMaterial, removeCourse, flush,
+    actions, draw, setLevel, saveMaterial, removeCourse, flush, setAi,
     title: id => course(id)?.title ?? map.custom.find(c => c.id === id)?.title,
     level: () => map.level,
     enter(view, arg) { if (view === 'community') load(TABS[arg] ? arg : 'teams'); else { focus = view === 'map' ? focus : ''; pull(); } },

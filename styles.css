@@ -147,3 +147,13 @@ input[type=file]{max-width:100%}.card a{overflow-wrap:anywhere}
 .card>h2:first-child,.card>h3:first-child{margin-top:0}
 .filepick{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center;margin:.4rem 0 1rem}.filepick input{position:absolute;opacity:0;width:1px;height:1px}
 .filepick label{cursor:pointer;border:1.5px dashed var(--acc);color:var(--acc);border-radius:12px;padding:.6rem 1rem;font-weight:700}.filepick input:focus-visible+label{outline:3px solid var(--acc);outline-offset:2px}.filepick span{overflow-wrap:anywhere}
+
+.rail button.glow{outline:3px solid #ffc53d;outline-offset:-3px;border-radius:12px}
+.tip{border-left:4px solid #ffc53d;padding:.15rem .8rem;margin:-.4rem 0 1.2rem;color:var(--muted);font-size:.92rem}
+.next{background:linear-gradient(135deg,#3b22b5,#7a35e8);color:#fff;border-radius:20px;padding:1.4rem;box-shadow:var(--shade)}.next h2{margin:.2rem 0}.page .next h2{margin-top:.2rem}.next .row button{background:rgba(255,255,255,.16);color:#fff;border-color:transparent}.next .row button.go{background:#ffc53d;color:#1c1246}
+.hsteps{list-style:none;padding:0;margin:0}.hsteps li{display:flex;gap:.8rem;align-items:center;background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:.8rem;margin-bottom:.5rem}.hsteps li div{flex:1;min-width:0}.hsteps li.on{border-color:var(--acc);border-width:2px}
+.hnum{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--s3);font-weight:700}.hsteps li.done .hnum{background:#0fbf93;color:#06281f}.hsteps li.on .hnum{background:var(--acc);color:var(--on)}
+.brainbar{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;margin:1rem 0;padding:.7rem .9rem;border:1px dashed var(--line);border-radius:14px;font-size:.9rem}.brainbar button{margin-left:auto}.dot{width:10px;height:10px;border-radius:50%;background:#ff8a65}.dot.on{background:#0fbf93}
+.tour{position:fixed;z-index:50;left:104px;bottom:24px;width:min(340px,calc(100vw - 32px));background:var(--s2);color:var(--ink);border:2px solid #ffc53d;border-radius:18px;padding:1rem 1.2rem;box-shadow:0 20px 50px -10px rgba(20,8,70,.5)}.tour h3{margin:.2rem 0}
+@media(max-width:760px){.tour{left:16px;bottom:84px}.rail button{font-size:.6rem}}
+.src{font-size:.68rem;font-weight:700;border-radius:99px;padding:.05rem .5rem;background:var(--s3);color:var(--ink);margin-left:.3rem}.src.device{background:#0fbf93;color:#06281f}.src.cloud{background:#ffc53d;color:#1c1246}

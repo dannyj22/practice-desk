@@ -1,7 +1,14 @@
 window.CONFIG = {
   appName: 'Practice Desk',
-  /* 'api' uses your backend. 'local' uses the built-in preview agent in local.js. */
-  mode: 'api',
+  /* 'local' runs the agent in the browser (rules plus the AI brains). 'api' uses your own backend. */
+  mode: 'local',
+  /* Paste the web app settings from the Firebase console. They switch on both AI brains. */
+  firebase: { apiKey: '', authDomain: '', projectId: '', appId: '' },
+  /* App Check. Use a reCAPTCHA Enterprise site key. On localhost, a debug token is printed in the console. */
+  recaptchaSiteKey: '',
+  appCheckDebug: true,
+  /* Cloud model name. Change it if the console reports that the model is not found. */
+  cloudModel: 'gemini-3.8-flash',
   apiBase: '/api',
   timeoutMs: 60000,
   /* Return a bearer token if you use token sign-in. Cookie sign-in works without this. */

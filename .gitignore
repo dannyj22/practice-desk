@@ -1,5 +1,7 @@
+node_modules/
+.firebase/
+*.log
 .env
+.DS_Store
 data/
 uploads/
-.DS_Store
-node_modules/
