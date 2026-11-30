@@ -9,14 +9,19 @@ jobs. Built-in rules keep core features working when neither is available. Routi
 `BUILD_WITH_YOUR_AGENT.md` and implemented in `brain.js`.
 
 ## Run
-1. Add your Firebase web settings and reCAPTCHA Enterprise site key to `config.js`.
+1. `config.js` already has the Firebase web settings for project `agent-765bb`. For your own project,
+   replace them and add your App Check site key.
 2. `python3 -m http.server 5000`
 3. Open `http://localhost:5000` in desktop Chrome.
-4. Register the App Check debug token printed in the console.
+4. Register the App Check debug token printed in the console (or set `self.FIREBASE_APPCHECK_DEBUG_TOKEN`).
 5. For the local brain, enable `chrome://flags/#prompt-api-for-gemini-nano-multimodal-input`, restart,
    then download it from Progress, Agent brain.
 
 Without Firebase settings, the app runs on its built-in rules.
+
+## Demo
+`DEMO_SCRIPT.md` describes the recorded demo and `VIDEO_NARRATION.md` is its narration.
+`SUBMISSION.md` is the Devpost entry.
 
 ## Privacy
 Student data is stored in the browser. The cloud brain receives the question and related course details.
