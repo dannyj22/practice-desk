@@ -1,6 +1,6 @@
 # Practice Desk — demo video
 
-The submitted video is a **silent screen recording**, 1920×1080, 30 fps, **2:51**, with a separate
+The submitted video is a **silent screen recording**, 1920×1080, 30 fps, **2:53**, with a separate
 voice-over. The narration is in `VIDEO_NARRATION.md`; the recording is `~/Videos/practice-desk-demo.mp4`.
 
 Nothing in it is mocked. Every screen is the running app at `http://localhost:5000`, driven through Chrome
@@ -40,14 +40,14 @@ DevTools, and every line of text on screen comes from the app's own state.
 | 1:47 | Check | Twelve answered, still marked on the device |
 | 1:50 | Result | 3 of 12; which topics are solid, which need work; free study plan |
 | 1:57 | Home | The next step has already changed |
-| 2:01 | Agent brain | Nano unavailable on this laptop; cloud online; honest routing |
-| 2:11 | Practice room | Client brief: choose structures for a help desk |
-| 2:21 | Practice room | **Cloud request 2**: reviewer feedback; all three requirements pass |
-| 2:26 | Practice room | Task completed after the student explains the choices |
-| 2:29 | Portfolio | The item, tagged "Basic automatic check. Not reviewed by a person or AI" |
-| 2:34 | My direction | "Too early to say" — it refuses to overclaim from one brief |
-| 2:40 | What agent remembers | Every memory has a source; pause or delete |
-| 2:47 | Home | Close |
+| 2:01 | Agent brain | Routing shown on screen: Nano unavailable, cloud online, automatic / device-only / prefer-cloud modes |
+| 2:13 | Practice room | Client brief: choose structures for a help desk |
+| 2:23 | Practice room | **Cloud request 2**: reviewer feedback; all three requirements pass |
+| 2:28 | Practice room | Task completed after the student explains the choices |
+| 2:31 | Portfolio | The item, tagged "Basic automatic check. Not reviewed by a person or AI" |
+| 2:36 | My direction | "Too early to say" — it refuses to overclaim from one brief |
+| 2:42 | What agent remembers | Every memory has a source; pause or delete |
+| 2:49 | Home | Close |
 
 ## How it was recorded
 

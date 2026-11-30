@@ -41,7 +41,7 @@ worker for offline use; and a reviewed course, project and career guide. Licence
 
 ## Video
 
-Silent screen recording, 2:51, with a separate voice-over: `practicum/DEMO_SCRIPT.md` has the shot list
+Silent screen recording, 2:53, with a separate voice-over: `practicum/DEMO_SCRIPT.md` has the shot list
 and `practicum/VIDEO_NARRATION.md` the timestamped narration.
 
 The take makes two AI requests through Firebase AI Logic: the course map and the practice-brief reviewer.

@@ -1,6 +1,6 @@
 # Practice Desk — narration sheet
 
-Silent screen recording: `demo.mp4` (2:50). Play the video, and say each
+Silent screen recording: `demo.mp4` (2:53). Play the video, and say each
 line when its screen appears. The windows are a guide; speak at a natural pace and
 let a line run into the next screen if you need to.
 
@@ -24,15 +24,15 @@ let a line run into the next screen if you need to.
 | 1:38–1:47 | map: questions | Best part: it wrote six new questions from my own material. Six questions became twelve. |
 | 1:47–1:49 | check: answered | All twelve done — still marked right here on the device. |
 | 1:49–1:57 | check: result | Three out of twelve — ouch. But it tells me exactly which topics need work, with free courses to fix them. |
-| 1:57–2:01 | home again | Back on Home — and the next step has already changed. |
-| 2:01–2:10 | agent brain | Honest moment: this laptop can't run Gemini Nano. The app just says so, and sends bigger jobs to the cloud. |
-| 2:10–2:20 | task: brief | Now the real test — a brief that reads like a real request: structures for a help desk, requests in arrival order, fast lookup. I answer, and every requirement gets checked one by one. |
-| 2:20–2:25 | task: checked | And there — feedback from the cloud reviewer, labelled Cloud, right on the approach. |
-| 2:25–2:28 | task: completed | But it only counts once I can explain my choices. |
-| 2:28–2:33 | portfolio: item | Straight into the portfolio — and look at the tag: basic automatic check, no human or AI review. |
-| 2:33–2:39 | my direction | My favourite part — ask for a career direction and it says 'too early to say'. No evidence, no verdict. |
-| 2:39–2:46 | memory | Everything it remembers is out in the open — each memory with its source, and a forget button on every one. |
-| 2:46–2:50 | end: home | Practice Desk. Stop just passing your courses. Start building with them. |
+| 1:57–2:01 | home again | Back on Home — and look at the bottom bar: local brain, cloud brain. |
+| 2:01–2:13 | agent brain | The app checks what's available and routes: small jobs stay on Gemini Nano, bigger jobs go to Gemini in the cloud. This laptop can't download Nano, so it says so and routes up. |
+| 2:13–2:23 | task: brief | Now the real test — a brief like a real request: structures for a help desk, requests in arrival order, fast lookup. I answer, and every requirement gets checked. |
+| 2:23–2:28 | task: checked | And there — feedback from the cloud reviewer, labelled Cloud, right on the approach. |
+| 2:28–2:31 | task: completed | But it only counts once I can explain my choices. |
+| 2:31–2:36 | portfolio: item | Straight to the portfolio — the tag says it: basic automatic check, no human or AI review. |
+| 2:36–2:42 | my direction | My favourite part — ask for a career direction and it says 'too early to say'. No evidence, no verdict. |
+| 2:42–2:49 | memory | Everything it remembers is out in the open — each memory with its source, and a forget button on every one. |
+| 2:49–2:53 | end: home | Practice Desk. Stop just passing your courses. Start building with them. |
 
 ## Notes
 
