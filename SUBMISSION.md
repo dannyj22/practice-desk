@@ -1,35 +1,57 @@
 # Devpost submission
 
 ## Checklist
-- [ ] Firebase setup done and cloud brain answers
-- [ ] Local brain answers (or state clearly that the computer does not support it)
-- [ ] Public repository with `LICENSE` (this makes the idea and code public)
-- [ ] Hosted link works
-- [ ] YouTube video, 3 minutes or less
-- [ ] Description below, edited so every sentence is true on submission
+- [x] Firebase AI Logic configured; the cloud brain answers with a "Cloud" label
+- [x] App Check enabled (debug token for the demo; replace with reCAPTCHA Enterprise for public launch)
+- [x] Hybrid routing implemented in `brain.js`; this laptop cannot run Gemini Nano and the app says so
+- [x] Public repository with `LICENSE` (Apache 2.0)
+- [ ] Hosted link works (Firebase Hosting)
+- [ ] YouTube video, 3 minutes or less, public
+- [x] Description below, edited so every sentence is true of this build
 
-## Description (draft)
+## Description
+
 **Practice Desk** helps computer science students connect courses from 100 to 400 level to real work.
-Students choose or upload courses, take short knowledge checks, receive free or paid study suggestions,
-practise on realistic tasks and build a portfolio. A first-time guide and a Home screen show one next step.
+A student sets their level, experience and goal, chooses or uploads their courses, takes short knowledge
+checks, gets free study suggestions, practises realistic briefs and builds a portfolio. A first-time guide
+and a Home screen always show one next step, instead of a blank chat.
 
-**Hybrid inference:** Firebase AI Logic routes small jobs (chat, explanations, feedback) to Gemini Nano on the
-device and larger jobs (mapping a new course, writing questions, planning) to Gemini in the cloud. If the student
-is offline, the local brain and built-in rules continue to work. A "This device only" setting keeps requests private,
-and each AI answer shows where it came from.
+**What the AI does.** All inference goes through Firebase AI Logic. The agent answers open questions in a
+chat, adds reviewer feedback to practice work, and maps a course: a two-sentence summary, what you could
+build, the careers that use it, and new multiple-choice questions written from the student's own material.
+Every AI answer is labelled by source and says it can be wrong.
 
-**Why it matters:** students on limited or unstable internet keep access to guidance.
+**Hybrid inference.** `brain.js` routes small jobs to Gemini Nano in Chrome when it is available, larger
+jobs to Gemini in the cloud, and everything else to built-in rules. The recording laptop has 7.7 GB of
+memory and cannot run Nano; the Agent brain screen reports that instead of pretending, and the cloud brain
+handles the larger jobs. On a desktop where Nano is available, the same code keeps small jobs on the device
+and core features keep working offline.
 
-**Built during the submission period:** [list only the work completed in the period].
+**Privacy and control.** App Check protects the AI endpoint. "This device only" sends nothing to an AI
+service. In preview mode student data stays in the browser. Every memory is shown with its source and can
+be paused or deleted.
 
-## Video script (under 3 minutes)
-| Time | Show | Say |
-|---|---|---|
-| 0:00-0:20 | Landing page | Students learn theory but rarely see how courses connect to real work. |
-| 0:20-0:50 | Introduction, guide, Home | The agent learns the student's level and shows one next step. |
-| 0:50-1:20 | Courses, knowledge check, result | Short checks find weak topics and suggest what to study. |
-| 1:20-1:55 | Add a course, agent map | For a new course, the cloud brain maps skills, projects and questions. |
-| 1:55-2:35 | Turn off internet, ask the agent, show "On device" label | The local brain keeps working offline. |
-| 2:35-3:00 | Agent brain screen, portfolio | Private by choice, with proof of work the student can show. |
+**Proof, not vibes.** Practice briefs are editorial content and grading is rule-based; each portfolio item
+says exactly how it was checked. The AI reviewer adds feedback, and an answer only counts as proof once the
+student explains their choices. A knowledge check is a snapshot, not a grade, and gaps are never blamed on
+the student.
 
-Record only what works on the recording computer.
+**Built with.** Plain HTML, CSS and JavaScript; Firebase AI Logic (Gemini); Firebase App Check; a service
+worker for offline use; and a reviewed course, project and career guide. Licence: Apache 2.0.
+
+## Video
+
+Silent screen recording, 2:51, with a separate voice-over: `practicum/DEMO_SCRIPT.md` has the shot list
+and `practicum/VIDEO_NARRATION.md` the timestamped narration.
+
+The take makes two AI requests through Firebase AI Logic: the course map and the practice-brief reviewer.
+The list is the local rules engine, and the app labels every answer by source.
+
+Recorded on a laptop that cannot run Gemini Nano. The video shows the app saying so at the Agent brain
+screen; it does not claim on-device answers on that machine.
+
+## Links
+
+- Repository: https://github.com/dannyj22/proven
+- Hosted demo: https://agent-765bb.web.app
+- Video: (add YouTube URL after upload)
