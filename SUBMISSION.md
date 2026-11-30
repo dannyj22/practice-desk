@@ -5,7 +5,7 @@
 - [x] App Check enabled (debug token for the demo; replace with reCAPTCHA Enterprise for public launch)
 - [x] Hybrid routing implemented in `brain.js`; this laptop cannot run Gemini Nano and the app says so
 - [x] Public repository with `LICENSE` (Apache 2.0)
-- [ ] Hosted link works (Firebase Hosting)
+- [ ] Hosted link works (GitHub Pages; verified 30 Nov 2026)
 - [ ] YouTube video, 3 minutes or less, public
 - [x] Description below, edited so every sentence is true of this build
 
@@ -53,5 +53,5 @@ screen; it does not claim on-device answers on that machine.
 ## Links
 
 - Repository: https://github.com/dannyj22/proven
-- Hosted demo: https://agent-765bb.web.app
+- Hosted demo: https://dannyj22.github.io/proven/
 - Video: (add YouTube URL after upload)
