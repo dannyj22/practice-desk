@@ -12,8 +12,9 @@
     if (ai) return ai;
     if (!configured()) throw new Error('The AI brains are not set up yet. Add your Firebase settings to config.js.');
     const app = FB.initializeApp(C.firebase);
-    if (['localhost', '127.0.0.1'].includes(location.hostname) && C.appCheckDebug) self.FIREBASE_APPCHECK_DEBUG_TOKEN = C.appCheckDebug;
-    if (C.recaptchaSiteKey) FB.initializeAppCheck(app, { provider:new FB.ReCaptchaEnterpriseProvider(C.recaptchaSiteKey), isTokenAutoRefreshEnabled:true });
+    const debug = C.appCheckDebugToken || C.appCheckDebug;
+    if (debug) self.FIREBASE_APPCHECK_DEBUG_TOKEN = debug;
+    if (C.recaptchaSiteKey || debug) FB.initializeAppCheck(app, { provider:new FB.ReCaptchaEnterpriseProvider(C.recaptchaSiteKey || 'debug-token'), isTokenAutoRefreshEnabled:true });
     ai = FB.getAI(app, { backend:new FB.GoogleAIBackend() });
     return ai;
   }
